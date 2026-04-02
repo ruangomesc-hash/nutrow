@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTROW — Brand Book</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E8610A;
+  --orange-light: #F5841F;
+  --orange-pale: #FEF0E6;
+  --carbon: #111111;
+  --carbon-mid: #2E2E2E;
+  --carbon-light: #444444;
+  --gray: #888888;
+  --gray-light: #CCCCCC;
+  --off-white: #F5F5F5;
+  --white: #FFFFFF;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--carbon);
+  line-height: 1.6;
+}
+
+/* ── COVER ── */
+.cover {
+  height: 100vh;
+  min-height: 600px;
+  background: var(--orange);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0.08;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -150px; left: 200px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: var(--carbon);
+  opacity: 0.07;
+}
+.cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-logo { font-family: var(--font-display); font-size: 80px; color: var(--white); letter-spacing: 8px; line-height: 1; }
+.cover-doc-type {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 1.8;
+}
+.cover-main { position: relative; z-index: 1; }
+.cover-tagline {
+  font-family: var(--font-display);
+  font-size: 52px;
+  color: var(--white);
+  letter-spacing: 3px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.cover-tagline span { color: var(--carbon); }
+.cover-sub { font-size: 14px; color: rgba(255,255,255,0.8); letter-spacing: 2px; text-transform: uppercase; }
+.cover-stripe {
+  height: 4px;
+  background: var(--carbon);
+  width: 80px;
+  margin-bottom: 20px;
+}
+.cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.cover-version { font-family: var(--font-mono); font-size: 11px; color: rgba(255,255,255,0.6); }
+.cover-year { font-family: var(--font-display); font-size: 100px; color: rgba(0,0,0,0.08); line-height: 1; }
+
+/* ── SECTIONS ── */
+.section {
+  padding: 80px 60px;
+  border-bottom: 1px solid var(--off-white);
+}
+.section:nth-child(even) { background: var(--off-white); }
+.section-orange { background: var(--orange) !important; color: var(--white); }
+.section-carbon { background: var(--carbon) !important; color: var(--white); }
+
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--orange);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.section-carbon .section-num,
+.section-orange .section-num { color: rgba(255,255,255,0.5); }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 56px;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 40px;
+}
+.section-orange .section-title { color: var(--white); }
+.section-carbon .section-title { color: var(--white); }
+
+.divider-orange {
+  height: 3px;
+  background: var(--orange);
+  width: 60px;
+  margin-bottom: 40px;
+}
+.section-orange .divider-orange { background: rgba(255,255,255,0.4); }
+.section-carbon .divider-orange { background: var(--orange); }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+@media(max-width:900px){
+  .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr 1fr; }
+  .section { padding: 60px 30px; }
+  .cover { padding: 40px 30px; }
+  .cover-logo { font-size: 56px; }
+  .cover-tagline { font-size: 36px; }
+}
+@media(max-width:600px){
+  .grid-2,.grid-3,.grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white);
+  border: 1px solid #EBEBEB;
+  border-radius: 12px;
+  padding: 28px;
+}
+.card-dark {
+  background: var(--carbon-mid);
+  border: 1px solid var(--carbon-light);
+  border-radius: 12px;
+  padding: 28px;
+  color: var(--white);
+}
+.card-orange {
+  background: var(--orange);
+  border-radius: 12px;
+  padding: 28px;
+  color: var(--white);
+}
+
+/* ── BRAND STORY ── */
+.story-text {
+  font-size: 20px;
+  line-height: 1.8;
+  color: var(--carbon-mid);
+  max-width: 720px;
+}
+.story-pull {
+  font-family: var(--font-display);
+  font-size: 42px;
+  color: var(--orange);
+  letter-spacing: 2px;
+  line-height: 1.2;
+  border-left: 5px solid var(--orange);
+  padding-left: 28px;
+  margin: 40px 0;
+}
+
+/* ── COLORS ── */
+.color-swatch {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.swatch-main { height: 120px; }
+.swatch-info { padding: 16px; background: var(--white); }
+.swatch-name { font-size: 13px; font-weight: 600; color: var(--carbon); margin-bottom: 4px; }
+.swatch-hex { font-family: var(--font-mono); font-size: 12px; color: var(--gray); }
+.swatch-use { font-size: 11px; color: var(--gray); margin-top: 4px; line-height: 1.5; }
+
+/* ── TYPOGRAPHY ── */
+.type-display {
+  font-family: var(--font-display);
+  font-size: 80px;
+  letter-spacing: 6px;
+  line-height: 1;
+  color: var(--carbon);
+}
+.type-showcase {
+  padding: 40px;
+  background: var(--white);
+  border: 1px solid #EBEBEB;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+.type-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gray);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.type-abc { font-size: 16px; color: var(--gray); margin-top: 12px; letter-spacing: 2px; }
+
+/* ── LOGO RULES ── */
+.logo-demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  height: 160px;
+  margin-bottom: 12px;
+}
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 64px;
+  letter-spacing: 8px;
+}
+.logo-label { font-size: 12px; color: var(--gray); text-align: center; letter-spacing: 1px; }
+.logo-dont { position: relative; }
+.logo-dont::after {
+  content: '✕';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 80px;
+  color: rgba(232,97,10,0.4);
+  font-weight: bold;
+}
+
+/* ── TOM DE VOZ ── */
+.voice-card {
+  border-radius: 12px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid #EBEBEB;
+  position: relative;
+  overflow: hidden;
+}
+.voice-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+}
+.voice-card.do::before { background: #22C55E; }
+.voice-card.dont::before { background: #EF4444; }
+.voice-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+.voice-card.do .voice-tag { color: #22C55E; }
+.voice-card.dont .voice-tag { color: #EF4444; }
+.voice-text { font-size: 15px; line-height: 1.6; color: var(--carbon-mid); }
+
+/* ── EMBALAGEM ── */
+.pack-system {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  align-items: end;
+}
+@media(max-width:800px){ .pack-system { grid-template-columns: 1fr 1fr; } }
+
+.pack-item { text-align: center; }
+.pack-label { font-size: 11px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+
+.pack-visual {
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px 12px;
+  margin: 0 auto 10px;
+  position: relative;
+  overflow: hidden;
+}
+.pack-visual::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+}
+.pack-name { font-family: var(--font-display); font-size: 20px; letter-spacing: 3px; }
+.pack-line { font-size: 7px; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+.pack-etq {
+  width: 90%; background: white; border-radius: 4px;
+  padding: 8px; margin-top: 12px;
+  border: 0.5px solid rgba(0,0,0,0.1);
+}
+.pack-etq-brand { font-family: var(--font-display); font-size: 14px; letter-spacing: 2px; color: #111; }
+.pack-etq-line { font-size: 6px; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; }
+.pack-etq-spec { font-size: 6px; color: #888; margin-top: 4px; line-height: 1.6; }
+.pack-etq-kg { font-size: 7px; color: #CCC; margin-top: 4px; letter-spacing: 1px; }
+.pack-kg { font-size: 12px; font-weight: 600; color: var(--carbon); }
+.pack-type { font-size: 10px; color: var(--gray); }
+
+/* ── APLICAÇÕES ── */
+.app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media(max-width:700px){ .app-grid { grid-template-columns: 1fr; } }
+
+.post-sim {
+  border-radius: 12px;
+  padding: 24px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.post-sim.white { background: var(--white); border: 1px solid #EBEBEB; }
+.post-sim.orange { background: var(--orange); }
+.post-sim.carbon { background: var(--carbon); }
+.post-handle { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2px; }
+.post-sim.white .post-handle { color: var(--gray); }
+.post-sim.orange .post-handle { color: rgba(255,255,255,0.6); }
+.post-sim.carbon .post-handle { color: rgba(255,255,255,0.4); }
+.post-num { font-family: var(--font-display); font-size: 56px; letter-spacing: 2px; line-height: 1; }
+.post-sim.white .post-num { color: var(--orange); }
+.post-sim.orange .post-num { color: var(--white); }
+.post-sim.carbon .post-num { color: var(--orange); }
+.post-desc { font-size: 13px; }
+.post-sim.white .post-desc { color: var(--gray); }
+.post-sim.orange .post-desc { color: rgba(255,255,255,0.8); }
+.post-sim.carbon .post-desc { color: rgba(255,255,255,0.6); }
+.post-cta {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+.post-sim.white .post-cta { background: var(--carbon); color: var(--white); }
+.post-sim.orange .post-cta { background: var(--carbon); color: var(--white); }
+.post-sim.carbon .post-cta { background: var(--orange); color: var(--white); }
+
+/* ── SLOGAN ── */
+.slogan-big {
+  font-family: var(--font-display);
+  font-size: 72px;
+  letter-spacing: 4px;
+  line-height: 1.1;
+  color: var(--white);
+}
+.slogan-big span { color: var(--orange); }
+
+/* ── PILARES ── */
+.pilar {
+  border-radius: 12px;
+  padding: 32px;
+  border-top: 4px solid var(--orange);
+  background: var(--white);
+}
+.pilar-num { font-family: var(--font-display); font-size: 48px; color: var(--orange); opacity: 0.3; line-height: 1; }
+.pilar-title { font-family: var(--font-display); font-size: 28px; letter-spacing: 2px; color: var(--carbon); margin-bottom: 12px; }
+.pilar-text { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+/* ── PERSONA ── */
+.persona-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #EBEBEB;
+}
+.persona-header {
+  background: var(--carbon);
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.persona-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--orange);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--white);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.persona-name { font-family: var(--font-display); font-size: 32px; color: var(--white); letter-spacing: 2px; }
+.persona-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+.persona-body { padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media(max-width:600px){ .persona-body { grid-template-columns: 1fr; } }
+.persona-item-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--orange);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.persona-item-text { font-size: 14px; color: var(--carbon-mid); line-height: 1.7; }
+
+/* ── DO / DONT ── */
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media(max-width:600px){ .do-dont { grid-template-columns: 1fr; } }
+
+/* ── FOOTER ── */
+.doc-footer {
+  background: var(--carbon);
+  padding: 40px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-logo { font-family: var(--font-display); font-size: 32px; color: var(--white); letter-spacing: 4px; }
+.footer-info { font-family: var(--font-mono); font-size: 11px; color: var(--gray); text-align: right; line-height: 1.8; }
+.footer-info span { color: var(--orange); }
+
+/* ── PRINT ── */
+@media print {
+  .section { page-break-inside: avoid; }
+  .cover { page-break-after: always; }
+}
+
+/* ── TABLE OF CONTENTS ── */
+.toc { padding: 60px; background: var(--off-white); }
+.toc-title { font-family: var(--font-display); font-size: 40px; color: var(--carbon); letter-spacing: 3px; margin-bottom: 32px; }
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid #E0E0E0;
+  text-decoration: none;
+  color: var(--carbon);
+  transition: color 0.2s;
+}
+.toc-item:hover { color: var(--orange); }
+.toc-item-left { display: flex; align-items: center; gap: 16px; }
+.toc-item-num { font-family: var(--font-mono); font-size: 12px; color: var(--orange); width: 28px; }
+.toc-item-name { font-size: 16px; font-weight: 500; }
+.toc-item-dots { flex: 1; border-bottom: 1px dotted #CCC; margin: 0 16px; }
+.toc-item-page { font-family: var(--font-mono); font-size: 12px; color: var(--gray); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-logo">NUTROW</div>
+    <div class="cover-doc-type">
+      BRAND BOOK<br>
+      VERSÃO 1.0<br>
+      2026
+    </div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-stripe"></div>
+    <div class="cover-tagline">O REBANHO SENTE.<br><span>O BOLSO AGRADECE.</span></div>
+    <div class="cover-sub">Manual de Identidade de Marca</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-version">DOC-001 · USO INTERNO E FORNECEDORES · 2026</div>
+    <div class="cover-year">2026</div>
+  </div>
+</div>
+
+
+<!-- PÁGINA — NOME GRANDE + EMBALAGENS -->
+<div style="background:#111111;width:794px;padding:60px 60px 40px;box-sizing:border-box;position:relative;overflow:hidden;page-break-before:always;page-break-after:always;">
+
+  <!-- Nome grande -->
+  <div style="margin-bottom:48px;">
+    <div style="font-family:'Arial Black',Impact,sans-serif;font-size:96px;color:#FFFFFF;letter-spacing:10px;line-height:1;">NUT<span style="color:#E8610A;">ROW</span></div>
+    <div style="font-family:'Courier New',monospace;font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:3px;margin-top:14px;text-transform:uppercase;">Nutrição Animal · Bovinos de Corte e Leite · Brasil · 2026</div>
+    <div style="height:3px;background:#E8610A;width:80px;margin-top:18px;"></div>
+    <div style="font-family:'Helvetica Neue',Arial,sans-serif;font-size:16px;color:rgba(255,255,255,0.45);margin-top:16px;font-weight:300;letter-spacing:1px;">O rebanho sente. O bolso agradece.</div>
+  </div>
+
+  <!-- Label embalagens -->
+  <div style="font-family:'Courier New',monospace;font-size:10px;color:#E8610A;letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;">— LINHA COMPLETA DE EMBALAGENS</div>
+
+  <!-- Embalagens em tabela para compatibilidade wkhtmltopdf -->
+  <table style="border-collapse:collapse;width:100%;">
+    <tr>
+      <!-- BALDE 5kg laranja -->
+      <td style="width:14%;vertical-align:bottom;padding:0 8px 0 0;text-align:center;">
+        <div style="background:#E8610A;border-radius:8px;width:82px;padding:10px 6px 8px;margin:0 auto;position:relative;">
+          <div style="font-family:'Arial Black',Impact,sans-serif;font-size:14px;color:white;letter-spacing:2px;text-align:center;">NUTROW</div>
+          <div style="background:white;border-radius:3px;padding:5px 4px;margin-top:8px;">
+            <div style="font-family:'Arial Black',Impact,sans-serif;font-size:8px;color:#111;letter-spacing:1px;">NUTROW</div>
+            <div style="font-size:5px;color:#E8610A;letter-spacing:1px;text-transform:uppercase;">Mineral Total</div>
+            <div style="font-size:4px;color:#999;margin-top:2px;line-height:1.4;">Bovinos · Corte e Leite</div>
+            <div style="font-size:4px;color:#CCC;margin-top:2px;">5 KG · MAPA 000/00</div>
+          </div>
+        </div>
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:rgba(255,255,255,0.45);margin-top:8px;">Balde 5kg</div>
+        <div style="font-size:8px;color:#E8610A;">Laranja</div>
+      </td>
+
+      <!-- BALDE 5kg carbono -->
+      <td style="width:14%;vertical-align:bottom;padding:0 16px 0 0;text-align:center;">
+        <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;width:82px;padding:4px 6px 8px;margin:0 auto;position:relative;">
+          <div style="height:4px;background:#E8610A;border-radius:4px 4px 0 0;margin:-4px -6px 8px -6px;"></div>
+          <div style="font-family:'Arial Black',Impact,sans-serif;font-size:14px;color:white;letter-spacing:2px;text-align:center;">NUTROW</div>
+          <div style="background:white;border-radius:3px;padding:5px 4px;margin-top:8px;">
+            <div style="font-family:'Arial Black',Impact,sans-serif;font-size:8px;color:#111;letter-spacing:1px;">NUTROW</div>
+            <div style="font-size:5px;color:#E8610A;letter-spacing:1px;text-transform:uppercase;">Imuno Max</div>
+            <div style="font-size:4px;color:#999;margin-top:2px;line-height:1.4;">Linha Premium</div>
+            <div style="font-size:4px;color:#CCC;margin-top:2px;">5 KG · MAPA 000/00</div>
+          </div>
+        </div>
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:rgba(255,255,255,0.45);margin-top:8px;">Balde 5kg</div>
+        <div style="font-size:8px;color:#666;">Carbono</div>
+      </td>
+
+      <!-- SEPARADOR -->
+      <td style="width:2%;vertical-align:middle;padding:0 8px;text-align:center;">
+        <div style="width:1px;background:rgba(255,255,255,0.1);height:120px;margin:0 auto;"></div>
+      </td>
+
+      <!-- SACO 10kg -->
+      <td style="width:16%;vertical-align:bottom;padding:0 8px;text-align:center;">
+        <div style="background:#E8610A;border-radius:6px;width:90px;padding:10px 6px 8px;margin:0 auto;">
+          <div style="font-family:'Arial Black',Impact,sans-serif;font-size:13px;color:white;letter-spacing:2px;text-align:center;">NUTROW</div>
+          <div style="background:white;border-top:2px solid #111;border-radius:3px;padding:5px 4px;margin-top:10px;">
+            <div style="font-family:'Arial Black',Impact,sans-serif;font-size:8px;color:#111;letter-spacing:1px;">NUTROW</div>
+            <div style="font-size:5px;color:#E8610A;letter-spacing:1px;text-transform:uppercase;">Proteín Forte</div>
+            <div style="font-size:4px;color:#999;margin-top:2px;line-height:1.4;">PB mín. 30%<br/>Bovinos · Corte</div>
+            <div style="font-size:4px;color:#CCC;margin-top:2px;">10 KG · MAPA 000/00</div>
+          </div>
+        </div>
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:rgba(255,255,255,0.45);margin-top:8px;">Saco 10kg</div>
+        <div style="font-size:8px;color:#E8610A;">Laranja</div>
+      </td>
+
+      <!-- SACO 25kg laranja -->
+      <td style="width:16%;vertical-align:bottom;padding:0 8px;text-align:center;">
+        <div style="background:#E8610A;border-radius:6px;width:100px;padding:12px 7px 8px;margin:0 auto;">
+          <div style="font-family:'Arial Black',Impact,sans-serif;font-size:14px;color:white;letter-spacing:2px;text-align:center;">NUTROW</div>
+          <div style="background:white;border-top:2px solid #111;border-radius:3px;padding:6px 5px;margin-top:12px;">
+            <div style="font-family:'Arial Black',Impact,sans-serif;font-size:9px;color:#111;letter-spacing:1px;">NUTROW</div>
+            <div style="font-size:5px;color:#E8610A;letter-spacing:1px;text-transform:uppercase;">Mineral Total</div>
+            <div style="font-size:4px;color:#999;margin-top:2px;line-height:1.5;">Ca mín. 120g/kg<br/>P mín. 87g/kg<br/>Zn mín. 1.200mg/kg</div>
+            <div style="font-size:4px;color:#CCC;margin-top:2px;">25 KG · MAPA 000/00</div>
+          </div>
+        </div>
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:rgba(255,255,255,0.45);margin-top:8px;">Saco 25kg</div>
+        <div style="font-size:8px;color:#E8610A;">Laranja</div>
+      </td>
+
+      <!-- SACO 30kg -->
+      <td style="width:16%;vertical-align:bottom;padding:0 8px;text-align:center;">
+        <div style="background:#E8610A;border-radius:6px;width:110px;padding:14px 7px 8px;margin:0 auto;">
+          <div style="font-family:'Arial Black',Impact,sans-serif;font-size:15px;color:white;letter-spacing:2px;text-align:center;">NUTROW</div>
+          <div style="background:white;border-top:2px solid #111;border-radius:3px;padding:6px 5px;margin-top:14px;">
+            <div style="font-family:'Arial Black',Impact,sans-serif;font-size:9px;color:#111;letter-spacing:1px;">NUTROW</div>
+            <div style="font-size:5px;color:#E8610A;letter-spacing:1px;text-transform:uppercase;">Proteín Forte</div>
+            <div style="font-size:4px;color:#999;margin-top:2px;line-height:1.5;">PB mín. 300g/kg<br/>P mín. 40g/kg<br/>Ca mín. 100g/kg</div>
+            <div style="font-size:4px;color:#CCC;margin-top:2px;">30 KG · MAPA 000/00</div>
+          </div>
+        </div>
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:rgba(255,255,255,0.45);margin-top:8px;">Saco 30kg</div>
+        <div style="font-size:8px;color:#E8610A;">Laranja</div>
+      </td>
+
+      <!-- SEPARADOR -->
+      <td style="width:2%;vertical-align:middle;padding:0 8px;text-align:center;">
+        <div style="width:1px;background:rgba(255,255,255,0.1);height:120px;margin:0 auto;"></div>
+      </td>
+
+      <!-- SACO 25kg premium -->
+      <td style="width:16%;vertical-align:bottom;padding:0 0 0 8px;text-align:center;">
+        <div style="background:#1a1a1a;border:1px solid #2E2E2E;border-radius:6px;width:100px;padding:4px 7px 8px;margin:0 auto;position:relative;">
+          <div style="height:4px;background:#E8610A;border-radius:3px 3px 0 0;margin:-4px -7px 10px -7px;"></div>
+          <div style="font-family:'Arial Black',Impact,sans-serif;font-size:14px;color:white;letter-spacing:2px;text-align:center;">NUTROW</div>
+          <div style="background:white;border-top:2px solid #E8610A;border-radius:3px;padding:6px 5px;margin-top:12px;">
+            <div style="font-family:'Arial Black',Impact,sans-serif;font-size:9px;color:#111;letter-spacing:1px;">NUTROW</div>
+            <div style="font-size:5px;color:#E8610A;letter-spacing:1px;text-transform:uppercase;">Imuno Max</div>
+            <div style="font-size:4px;color:#999;margin-top:2px;line-height:1.5;">Se org 15mg/kg<br/>Vit E 2.000UI/kg<br/>Zn org 1.800mg/kg</div>
+            <div style="font-size:4px;color:#CCC;margin-top:2px;">25 KG · MAPA 000/00</div>
+          </div>
+        </div>
+        <div style="font-family:'Courier New',monospace;font-size:8px;color:rgba(255,255,255,0.45);margin-top:8px;">Saco 25kg</div>
+        <div style="font-size:8px;color:#666;">Carbono · Premium</div>
+      </td>
+    </tr>
+  </table>
+
+  <!-- Legenda -->
+  <table style="border-collapse:collapse;margin-top:32px;border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;width:100%;">
+    <tr>
+      <td style="padding:16px 24px 0 0;vertical-align:top;">
+        <table style="border-collapse:collapse;"><tr>
+          <td style="width:10px;vertical-align:middle;"><div style="width:10px;height:10px;border-radius:50%;background:#E8610A;"></div></td>
+          <td style="font-family:'Courier New',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px;padding-left:8px;">Material Laranja — Linha Padrão</td>
+        </tr></table>
+      </td>
+      <td style="padding:16px 24px 0 0;vertical-align:top;">
+        <table style="border-collapse:collapse;"><tr>
+          <td style="width:10px;vertical-align:middle;"><div style="width:10px;height:10px;border-radius:50%;background:#333;border:1px solid #555;"></div></td>
+          <td style="font-family:'Courier New',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px;padding-left:8px;">Material Carbono — Linha Premium</td>
+        </tr></table>
+      </td>
+      <td style="padding:16px 0 0 0;vertical-align:top;">
+        <table style="border-collapse:collapse;"><tr>
+          <td style="width:10px;vertical-align:middle;"><div style="width:10px;height:10px;border-radius:50%;background:white;"></div></td>
+          <td style="font-family:'Courier New',monospace;font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:1px;padding-left:8px;">Etiqueta Branca — Sempre em todos os formatos</td>
+        </tr></table>
+      </td>
+    </tr>
+  </table>
+
+</div>
+
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <div class="toc-title">SUMÁRIO</div>
+  <a href="#historia" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">01</span><span class="toc-item-name">Nossa História e Propósito</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 1</span>
+  </a>
+  <a href="#posicionamento" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">02</span><span class="toc-item-name">Posicionamento e Pilares de Marca</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 2</span>
+  </a>
+  <a href="#persona" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">03</span><span class="toc-item-name">Nosso Cliente</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 3</span>
+  </a>
+  <a href="#logo" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">04</span><span class="toc-item-name">Logo e Símbolo</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 4</span>
+  </a>
+  <a href="#cores" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">05</span><span class="toc-item-name">Paleta de Cores</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 5</span>
+  </a>
+  <a href="#tipografia" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">06</span><span class="toc-item-name">Tipografia</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 6</span>
+  </a>
+  <a href="#voz" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">07</span><span class="toc-item-name">Tom de Voz e Linguagem</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 7</span>
+  </a>
+  <a href="#embalagem" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">08</span><span class="toc-item-name">Sistema de Embalagens</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 8</span>
+  </a>
+  <a href="#digital" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">09</span><span class="toc-item-name">Aplicações Digitais</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 9</span>
+  </a>
+  <a href="#regras" class="toc-item">
+    <div class="toc-item-left"><span class="toc-item-num">10</span><span class="toc-item-name">O Que Nunca Fazer</span></div>
+    <div class="toc-item-dots"></div>
+    <span class="toc-item-page">Seção 10</span>
+  </a>
+</div>
+
+<!-- 01 — HISTÓRIA -->
+<div id="historia" class="section">
+  <div class="section-num">— 01</div>
+  <div class="section-title">NOSSA HISTÓRIA<br>E PROPÓSITO</div>
+  <div class="divider-orange"></div>
+  <p class="story-text">
+    A Nutrow nasceu de uma percepção simples e poderosa: o pequeno e médio produtor rural brasileiro precisa de nutrição animal séria, com resultado comprovado, a um preço que faça sentido na conta da fazenda.
+  </p>
+  <div class="story-pull">
+    "Não criamos mais um produto.<br>Criamos resultado no cocho."
+  </div>
+  <p class="story-text">
+    Em um mercado dominado por grandes marcas que muitas vezes ignoram o produtor de 5 a 200 cabeças, a Nutrow chega com uma proposta diferente: nutrição de alto padrão técnico, embalagem que chama atenção, preço que cabe no dia a dia da fazenda — e um compromisso real com o resultado que aparece na balança e no bolso.
+  </p>
+  <br><br>
+  <div class="grid-3">
+    <div class="card">
+      <div style="font-family:var(--font-display);font-size:40px;color:var(--orange);margin-bottom:8px;">MISSÃO</div>
+      <div style="font-size:15px;color:var(--carbon-mid);line-height:1.7;">Entregar nutrição animal de alta performance para bovinos de corte e leite, transformando saúde do rebanho em resultado financeiro para o produtor rural.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--font-display);font-size:40px;color:var(--orange);margin-bottom:8px;">VISÃO</div>
+      <div style="font-size:15px;color:var(--carbon-mid);line-height:1.7;">Ser a marca de nutrição animal mais reconhecida entre pequenos e médios produtores do Brasil, conhecida por resultado real e atendimento técnico de verdade.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--font-display);font-size:40px;color:var(--orange);margin-bottom:8px;">VALORES</div>
+      <div style="font-size:15px;color:var(--carbon-mid);line-height:1.7;">Resultado acima de promessa. Transparência na composição. Respeito ao produtor. Técnica sem enrolação. Presença que vai até a porteira.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 02 — POSICIONAMENTO -->
+<div id="posicionamento" class="section section-carbon">
+  <div class="section-num">— 02</div>
+  <div class="section-title" style="color:var(--white);">POSICIONAMENTO<br>E PILARES</div>
+  <div class="divider-orange"></div>
+
+  <div style="margin-bottom:48px;">
+    <div class="slogan-big">O REBANHO SENTE.<br><span>O BOLSO AGRADECE.</span></div>
+    <p style="font-size:15px;color:rgba(255,255,255,0.6);margin-top:20px;max-width:600px;line-height:1.7;">
+      Nossa declaração de posicionamento não é só um slogan. É um compromisso. Quando o produtor usa Nutrow, ele sente no animal — mais peso, mais saúde, mais resistência. E sente no bolso — menos veterinário, mais arroba, mais litros.
+    </p>
+  </div>
+
+  <div class="grid-3">
+    <div class="pilar" style="background:var(--carbon-mid);border-top-color:var(--orange);">
+      <div class="pilar-num">01</div>
+      <div class="pilar-title" style="color:var(--white);">RESULTADO</div>
+      <div class="pilar-text" style="color:rgba(255,255,255,0.6);">Tudo que vendemos precisa aparecer na balança. Ganho de peso, produção de leite, resistência do animal. Resultado é nossa moeda principal.</div>
+    </div>
+    <div class="pilar" style="background:var(--carbon-mid);border-top-color:var(--orange);">
+      <div class="pilar-num">02</div>
+      <div class="pilar-title" style="color:var(--white);">SAÚDE</div>
+      <div class="pilar-text" style="color:rgba(255,255,255,0.6);">Animal saudável não gasta com veterinário. Nossa linha de imunidade e suplementação mineral cuida do rebanho de dentro pra fora, prevenindo antes de tratar.</div>
+    </div>
+    <div class="pilar" style="background:var(--carbon-mid);border-top-color:var(--orange);">
+      <div class="pilar-num">03</div>
+      <div class="pilar-title" style="color:var(--white);">CUSTO-BENEFÍCIO</div>
+      <div class="pilar-text" style="color:rgba(255,255,255,0.6);">R$0,40 por animal por dia. Nunca falamos em preço do saco. Falamos em custo por animal. Porque é assim que o produtor pensa e é assim que fazemos sentido.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 03 — PERSONA -->
+<div id="persona" class="section">
+  <div class="section-num">— 03</div>
+  <div class="section-title">NOSSO<br>CLIENTE</div>
+  <div class="divider-orange"></div>
+  <p style="font-size:16px;color:var(--gray);margin-bottom:32px;max-width:600px;line-height:1.7;">
+    Conhecemos nosso cliente de cor. Antes de falar com ele, entendemos quem é, como pensa, o que teme e o que deseja. Essa é a base de toda comunicação Nutrow.
+  </p>
+
+  <div class="persona-card" style="margin-bottom:32px;">
+    <div class="persona-header">
+      <div class="persona-avatar">SD</div>
+      <div>
+        <div class="persona-name">SEU DARCI</div>
+        <div class="persona-sub">48 anos · 80 cabeças de nelore · Interior de SP/MG/GO · Semi-confinamento</div>
+      </div>
+    </div>
+    <div class="persona-body">
+      <div>
+        <div class="persona-item-title">Realidade diária</div>
+        <div class="persona-item-text">Acorda às 5h, cuida do rebanho sozinho ou com 1 funcionário. Está sempre de olho no preço da arroba e no custo da alimentação. Não tem tempo pra enrolação.</div>
+      </div>
+      <div>
+        <div class="persona-item-title">Como decide comprar</div>
+        <div class="persona-item-text">Pela indicação do vizinho que teve resultado. Nunca pela propaganda. Compra pouco primeiro pra testar. Se funcionar, faz do produto parte da rotina.</div>
+      </div>
+      <div>
+        <div class="persona-item-title">O que mais o preocupa</div>
+        <div class="persona-item-text">Boi perdendo peso na seca. Vaca que não produz. Animal fraco que adoece. Gasto com veterinário que come a margem. Seca que não perdoa.</div>
+      </div>
+      <div>
+        <div class="persona-item-title">O que ele valoriza em uma marca</div>
+        <div class="persona-item-text">Que funcione no campo, não só no papel. Vendedor que sabe responder. Resultado que aparece em 30 dias. Empresa que volta pra ver como foi.</div>
+      </div>
+      <div>
+        <div class="persona-item-title">Como consome informação</div>
+        <div class="persona-item-text">WhatsApp o dia todo. YouTube quando quer aprender. Instagram de vez em quando. Confia mais no áudio do vizinho do que em qualquer anúncio.</div>
+      </div>
+      <div>
+        <div class="persona-item-title">Frase que ele usa</div>
+        <div class="persona-item-text" style="font-style:italic;color:var(--orange);">"Me prova que funciona que eu compro. Não precisa de conversa não."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card" style="border-top:3px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--orange);margin-bottom:4px;">5 A 200</div>
+      <div style="font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Cabeças no rebanho</div>
+      <div style="font-size:14px;color:var(--carbon-mid);line-height:1.6;">Nosso foco é o pequeno e médio produtor. O cliente de hoje com 20 cabeças será o cliente de amanhã com 200.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--orange);margin-bottom:4px;">1 A 2 SACOS</div>
+      <div style="font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Compra de cada vez</div>
+      <div style="font-size:14px;color:var(--carbon-mid);line-height:1.6;">Compra pouco, compra frequente. Por isso temos balde 5kg e saco 10kg. Barreira baixa de entrada, fidelidade alta depois do resultado.</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:28px;color:var(--orange);margin-bottom:4px;">R$0,40</div>
+      <div style="font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Por animal por dia</div>
+      <div style="font-size:14px;color:var(--carbon-mid);line-height:1.6;">Essa é a linguagem que usamos. Nunca "R$80 o saco". Sempre o custo por animal. É como ele pensa. É como fazemos sentido.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 04 — LOGO -->
+<div id="logo" class="section section-orange">
+  <div class="section-num">— 04</div>
+  <div class="section-title">LOGO E<br>SÍMBOLO</div>
+  <div class="divider-orange"></div>
+
+  <div class="grid-2" style="margin-bottom:40px;">
+    <div>
+      <div class="logo-demo" style="background:var(--white);">
+        <div class="logo-text" style="color:var(--carbon);letter-spacing:10px;">NUTROW</div>
+      </div>
+      <div class="logo-label" style="color:rgba(255,255,255,0.7);">Versão principal — fundo branco</div>
+    </div>
+    <div>
+      <div class="logo-demo" style="background:var(--carbon);">
+        <div class="logo-text" style="color:var(--white);letter-spacing:10px;">NUTROW</div>
+      </div>
+      <div class="logo-label" style="color:rgba(255,255,255,0.7);">Versão invertida — fundo escuro</div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:40px;">
+    <div>
+      <div class="logo-demo" style="background:var(--carbon);height:120px;">
+        <div class="logo-text" style="color:var(--orange);letter-spacing:8px;font-size:48px;">NUTROW</div>
+      </div>
+      <div class="logo-label" style="color:rgba(255,255,255,0.7);">Versão laranja — destaque</div>
+    </div>
+    <div>
+      <div class="logo-demo" style="background:var(--off-white);height:120px;">
+        <div style="text-align:center;">
+          <div class="logo-text" style="color:var(--carbon);letter-spacing:8px;font-size:42px;">NUTROW</div>
+          <div style="font-family:var(--font-mono);font-size:9px;color:var(--orange);letter-spacing:4px;margin-top:4px;">NUTRIÇÃO ANIMAL</div>
+        </div>
+      </div>
+      <div class="logo-label" style="color:rgba(255,255,255,0.7);">Com tagline</div>
+    </div>
+    <div>
+      <div class="logo-demo" style="background:var(--orange);height:120px;">
+        <div class="logo-text" style="color:var(--white);letter-spacing:8px;font-size:48px;">NUTROW</div>
+      </div>
+      <div class="logo-label" style="color:rgba(255,255,255,0.7);">Versão branca — fundo laranja</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:28px;">
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.7);margin-bottom:16px;">REGRAS DE USO DO LOGO</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div style="font-size:14px;color:var(--white);line-height:1.8;">
+        ✓ Sempre em caixa alta<br>
+        ✓ Manter proporções originais<br>
+        ✓ Espaçamento mínimo ao redor<br>
+        ✓ Usar nas 3 versões aprovadas
+      </div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.7);line-height:1.8;">
+        ✕ Nunca distorcer ou esticar<br>
+        ✕ Nunca aplicar sobre foto sem fundo sólido<br>
+        ✕ Nunca alterar o espaçamento entre letras<br>
+        ✕ Nunca usar em caixa baixa
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 05 — CORES -->
+<div id="cores" class="section">
+  <div class="section-num">— 05</div>
+  <div class="section-title">PALETA DE<br>CORES</div>
+  <div class="divider-orange"></div>
+
+  <p style="font-size:16px;color:var(--gray);margin-bottom:40px;max-width:600px;line-height:1.7;">
+    Nossa paleta tem 3 cores principais. Nada mais. Simplicidade é consistência, e consistência é reconhecimento de marca.
+  </p>
+
+  <div class="grid-3" style="margin-bottom:40px;">
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#E8610A;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Laranja Nutrow</div>
+        <div class="swatch-hex">#E8610A</div>
+        <div class="swatch-use">Cor primária. Material dos sacos e baldes. Destaques. Calls-to-action. A cor que o mercado vai associar à Nutrow.</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#111111;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Carbono Nutrow</div>
+        <div class="swatch-hex">#111111</div>
+        <div class="swatch-use">Cor premium. Material da linha de alto valor (Imuno, Engorda Max). Tipografia. Fundo de materiais técnicos.</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#FFFFFF;border:1px solid #EBEBEB;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Branco Puro</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-use">Etiquetas, rótulos e materiais técnicos. Sempre. Em todos os formatos de embalagem, a etiqueta é branca.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#F5841F;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Laranja Claro</div>
+        <div class="swatch-hex">#F5841F</div>
+        <div class="swatch-use">Apoio ao laranja primário. Gradações.</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#2E2E2E;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Carbono Médio</div>
+        <div class="swatch-hex">#2E2E2E</div>
+        <div class="swatch-use">Apoio ao carbono. Textos secundários escuros.</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#F5F5F5;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Branco Off</div>
+        <div class="swatch-hex">#F5F5F5</div>
+        <div class="swatch-use">Fundos digitais. Backgrounds secundários.</div>
+      </div>
+    </div>
+    <div class="color-swatch">
+      <div class="swatch-main" style="background:#888888;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Cinza Técnico</div>
+        <div class="swatch-hex">#888888</div>
+        <div class="swatch-use">Textos secundários, especificações, legendas.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;padding:28px;background:var(--off-white);border-radius:12px;border-left:4px solid var(--orange);">
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">REGRA DE OURO DAS CORES</div>
+    <div style="font-size:15px;color:var(--carbon-mid);line-height:1.7;">
+      <strong>Laranja = volume e padrão.</strong> O material físico do saco e balde é laranja.<br>
+      <strong>Carbono = premium e top de linha.</strong> O material físico do produto premium é preto.<br>
+      <strong>Branco = informação técnica.</strong> A etiqueta e o rótulo são sempre brancos — sem exceção.<br><br>
+      Nunca use as três em proporções iguais. Laranja lidera. Carbono suporta. Branco informa.
+    </div>
+  </div>
+</div>
+
+<!-- 06 — TIPOGRAFIA -->
+<div id="tipografia" class="section section-carbon">
+  <div class="section-num">— 06</div>
+  <div class="section-title" style="color:var(--white);">TIPOGRAFIA</div>
+  <div class="divider-orange"></div>
+
+  <div class="type-showcase" style="background:var(--carbon-mid);border-color:var(--carbon-light);">
+    <div class="type-meta" style="color:var(--orange);">FONTE DISPLAY — BEBAS NEUE</div>
+    <div class="type-display" style="color:var(--white);">NUTROW</div>
+    <div class="type-abc" style="color:rgba(255,255,255,0.3);">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:12px;font-family:var(--font-mono);">Uso: Marca, títulos, nomes de produtos, destaques. Sempre em caixa alta. Nunca em caixa baixa.</div>
+  </div>
+
+  <div class="type-showcase" style="background:var(--carbon-mid);border-color:var(--carbon-light);">
+    <div class="type-meta" style="color:var(--orange);">FONTE CORPO — DM SANS</div>
+    <div style="font-size:28px;font-weight:500;color:var(--white);margin-bottom:8px;">Nutrição que aparece na balança.</div>
+    <div style="font-size:16px;font-weight:300;color:rgba(255,255,255,0.7);line-height:1.7;">O rebanho sente. O bolso agradece. Desde o balde de 5kg até o saco de 30kg, cada produto Nutrow é formulado com rigor técnico e comprometimento com o resultado do produtor rural brasileiro.</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--orange);margin-top:12px;letter-spacing:2px;">Uso: Corpo de texto, descrições, especificações técnicas, legendas, materiais de venda.</div>
+  </div>
+
+  <div class="type-showcase" style="background:var(--carbon-mid);border-color:var(--carbon-light);">
+    <div class="type-meta" style="color:var(--orange);">FONTE TÉCNICA — DM MONO</div>
+    <div style="font-family:var(--font-mono);font-size:18px;color:var(--white);margin-bottom:8px;">#E8610A · MAPA Nº 000/00 · 25 KG · LOTE 001</div>
+    <div style="font-family:var(--font-mono);font-size:12px;color:rgba(255,255,255,0.5);line-height:1.8;">Ca min 120g/kg · P min 87g/kg · Mg min 3g/kg · Zn min 1.200mg/kg · Cu min 200mg/kg</div>
+    <div style="font-family:var(--font-mono);font-size:11px;color:var(--orange);margin-top:12px;letter-spacing:2px;">Uso: Códigos, especificações técnicas do rótulo, códigos de cor, dados de registro MAPA.</div>
+  </div>
+</div>
+
+<!-- 07 — TOM DE VOZ -->
+<div id="voz" class="section">
+  <div class="section-num">— 07</div>
+  <div class="section-title">TOM DE VOZ<br>E LINGUAGEM</div>
+  <div class="divider-orange"></div>
+
+  <p style="font-size:16px;color:var(--gray);margin-bottom:40px;max-width:640px;line-height:1.7;">
+    A Nutrow tem uma voz única. Técnica sem ser acadêmica. Direta sem ser grossa. Próxima sem ser informal demais. O produtor precisa sentir que está falando com alguém que entende de gado — não com um vendedor de cidade.
+  </p>
+
+  <div class="grid-2" style="margin-bottom:32px;">
+    <div class="card" style="border-top:4px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:32px;color:var(--carbon);letter-spacing:2px;margin-bottom:16px;">SOMOS</div>
+      <div style="font-size:15px;color:var(--carbon-mid);line-height:2;">
+        ✓ Diretos e objetivos<br>
+        ✓ Técnicos mas acessíveis<br>
+        ✓ Orientados a resultado<br>
+        ✓ Próximos do produtor<br>
+        ✓ Confiantes, não arrogantes<br>
+        ✓ Falamos de campo, não de escritório
+      </div>
+    </div>
+    <div class="card" style="border-top:4px solid #EF4444;">
+      <div style="font-family:var(--font-display);font-size:32px;color:var(--carbon);letter-spacing:2px;margin-bottom:16px;">NÃO SOMOS</div>
+      <div style="font-size:15px;color:var(--carbon-mid);line-height:2;">
+        ✕ Acadêmicos ou complicados<br>
+        ✕ Agressivos ou pressão de venda<br>
+        ✕ Vagos ou sem compromisso<br>
+        ✕ Corporativos ou distantes<br>
+        ✕ Exagerados ou sensacionalistas<br>
+        ✕ Falamos de "soluções inovadoras"
+      </div>
+    </div>
+  </div>
+
+  <div style="font-family:var(--font-display);font-size:24px;letter-spacing:2px;color:var(--carbon);margin-bottom:20px;">EXEMPLOS PRÁTICOS</div>
+
+  <div class="do-dont">
+    <div class="voice-card do">
+      <div class="voice-tag">✓ Falar assim</div>
+      <div class="voice-text">"90 dias com Nutrow Proteín. 38kg a mais por animal. Isso é resultado no bolso."</div>
+    </div>
+    <div class="voice-card dont">
+      <div class="voice-tag">✕ Não falar assim</div>
+      <div class="voice-text">"Nossa solução inovadora de suplementação oferece performance nutricional otimizada para maximizar o potencial produtivo do seu rebanho."</div>
+    </div>
+  </div>
+
+  <div class="do-dont">
+    <div class="voice-card do">
+      <div class="voice-tag">✓ Falar assim</div>
+      <div class="voice-text">"R$0,40 por animal por dia. Menos que uma bala. E seu boi não perde peso na seca."</div>
+    </div>
+    <div class="voice-card dont">
+      <div class="voice-tag">✕ Não falar assim</div>
+      <div class="voice-text">"Preço competitivo com excelente custo-benefício para o produtor rural em busca de rentabilidade."</div>
+    </div>
+  </div>
+
+  <div class="do-dont">
+    <div class="voice-card do">
+      <div class="voice-tag">✓ Falar assim</div>
+      <div class="voice-text">"Seu boi fraco na seca não é falta de capim. É falta de proteína. O Nutrow resolve isso."</div>
+    </div>
+    <div class="voice-card dont">
+      <div class="voice-tag">✕ Não falar assim</div>
+      <div class="voice-text">"O período de estiagem representa desafios nutricionais que impactam negativamente o desempenho zootécnico do rebanho bovino."</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;background:var(--off-white);border-radius:12px;padding:28px;">
+    <div style="font-family:var(--font-display);font-size:24px;letter-spacing:2px;color:var(--carbon);margin-bottom:16px;">VOCABULÁRIO DO CAMPO</div>
+    <div style="font-size:14px;color:var(--carbon-mid);line-height:2;">
+      <strong>Usar sempre:</strong> cabeça, arroba, @, cocho, sal, mineral, rebanho, pasto, seca, sertão, gado, garrote, bezerra, vaca parida, prenhez, GMD (ganho médio diário)<br>
+      <strong>Frases que funcionam:</strong> "funciona no campo", "resultado na porteira", "menos veterinário, mais produção", "boi que perde peso na seca é dinheiro no lixo"<br>
+      <strong>Nunca usar:</strong> "ecossistema", "sinergias", "stakeholders", "best practices", "benchmark", termos em inglês sem tradução
+    </div>
+  </div>
+</div>
+
+<!-- 08 — EMBALAGEM -->
+<div id="embalagem" class="section section-carbon">
+  <div class="section-num">— 08</div>
+  <div class="section-title" style="color:var(--white);">SISTEMA DE<br>EMBALAGENS</div>
+  <div class="divider-orange"></div>
+
+  <p style="font-size:16px;color:rgba(255,255,255,0.6);margin-bottom:40px;max-width:640px;line-height:1.7;">
+    A embalagem Nutrow é reconhecível de longe. O plástico laranja ou carbono é o próprio material — não uma impressão. A etiqueta branca carrega toda a informação técnica. Simples. Impactante. Impossível confundir.
+  </p>
+
+  <div class="pack-system" style="margin-bottom:48px;">
+
+    <div class="pack-item">
+      <div class="pack-label" style="color:rgba(255,255,255,0.5);">Balde 5kg</div>
+      <div class="pack-visual" style="background:#E8610A;width:120px;height:160px;">
+        <div class="pack-name" style="color:white;">NUT</div>
+        <div class="pack-name" style="color:white;margin-top:-8px;">ROW</div>
+        <div class="pack-etq">
+          <div class="pack-etq-brand">NUTROW</div>
+          <div class="pack-etq-line">Mineral Total</div>
+          <div class="pack-etq-spec">Bovinos · Corte e Leite<br>Ca min 120g/kg · P min 87g/kg</div>
+          <div class="pack-etq-kg">5 KG · MAPA Nº 000/00</div>
+        </div>
+      </div>
+      <div class="pack-kg" style="color:white;">5 kg</div>
+      <div class="pack-type" style="color:rgba(255,255,255,0.4);">Linha Padrão</div>
+    </div>
+
+    <div class="pack-item">
+      <div class="pack-label" style="color:rgba(255,255,255,0.5);">Saco 10kg</div>
+      <div class="pack-visual" style="background:#E8610A;width:130px;height:180px;">
+        <div class="pack-name" style="color:white;font-size:18px;">NUTROW</div>
+        <div class="pack-etq" style="margin-top:8px;">
+          <div class="pack-etq-brand">NUTROW</div>
+          <div class="pack-etq-line">Proteín Forte</div>
+          <div class="pack-etq-spec">Bovinos · Corte e Leite<br>PB min 30%</div>
+          <div class="pack-etq-kg">10 KG · MAPA Nº 000/00</div>
+        </div>
+      </div>
+      <div class="pack-kg" style="color:white;">10 kg</div>
+      <div class="pack-type" style="color:rgba(255,255,255,0.4);">Linha Padrão</div>
+    </div>
+
+    <div class="pack-item">
+      <div class="pack-label" style="color:rgba(255,255,255,0.5);">Saco 25kg</div>
+      <div class="pack-visual" style="background:#E8610A;width:140px;height:200px;">
+        <div class="pack-name" style="color:white;font-size:16px;">NUTROW</div>
+        <div class="pack-etq" style="margin-top:8px;">
+          <div class="pack-etq-brand">NUTROW</div>
+          <div class="pack-etq-line">Mineral Total</div>
+          <div class="pack-etq-spec">Bovinos · Corte e Leite<br>Ca min 120g/kg<br>P min 87g/kg<br>Zn min 1.200mg/kg</div>
+          <div class="pack-etq-kg">25 KG · MAPA Nº 000/00</div>
+        </div>
+      </div>
+      <div class="pack-kg" style="color:white;">25 kg</div>
+      <div class="pack-type" style="color:rgba(255,255,255,0.4);">Linha Padrão</div>
+    </div>
+
+    <div class="pack-item">
+      <div class="pack-label" style="color:rgba(255,255,255,0.5);">Saco 25kg Premium</div>
+      <div class="pack-visual" style="background:#111111;border:1px solid #333;width:140px;height:200px;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);"></div>
+        <div class="pack-name" style="color:white;font-size:16px;margin-top:8px;">NUTROW</div>
+        <div class="pack-etq" style="margin-top:8px;">
+          <div class="pack-etq-brand">NUTROW</div>
+          <div class="pack-etq-line">Imuno Max</div>
+          <div class="pack-etq-spec">Bovinos · Corte e Leite<br>Se org 15mg/kg<br>Vit E 2.000UI/kg<br>Zn org 1.800mg/kg</div>
+          <div class="pack-etq-kg">25 KG · MAPA Nº 000/00</div>
+        </div>
+      </div>
+      <div class="pack-kg" style="color:white;">25 kg</div>
+      <div class="pack-type" style="color:var(--orange);">Linha Premium</div>
+    </div>
+
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+    <div style="background:var(--carbon-mid);border-radius:12px;padding:20px;border-top:3px solid var(--orange);">
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:8px;">MATERIAL</div>
+      <div style="font-size:15px;color:white;font-weight:500;margin-bottom:6px;">Laranja #E8610A</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">Plástico do saco e balde nas linhas padrão. O próprio material é laranja — não impressão.</div>
+    </div>
+    <div style="background:var(--carbon-mid);border-radius:12px;padding:20px;border-top:3px solid var(--orange);">
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:8px;">MATERIAL PREMIUM</div>
+      <div style="font-size:15px;color:white;font-weight:500;margin-bottom:6px;">Carbono #111111</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">Plástico das linhas premium (Imuno Max, Engorda Max). Diferencia visualmente sem precisar escrever "premium".</div>
+    </div>
+    <div style="background:var(--carbon-mid);border-radius:12px;padding:20px;border-top:3px solid var(--orange);">
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:8px;">ETIQUETA / RÓTULO</div>
+      <div style="font-size:15px;color:white;font-weight:500;margin-bottom:6px;">Branco #FFFFFF</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;">Sempre branca. Em todos os formatos e linhas. Garante leitura técnica e atende o MAPA.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 09 — DIGITAL -->
+<div id="digital" class="section">
+  <div class="section-num">— 09</div>
+  <div class="section-title">APLICAÇÕES<br>DIGITAIS</div>
+  <div class="divider-orange"></div>
+
+  <p style="font-size:16px;color:var(--gray);margin-bottom:40px;max-width:640px;line-height:1.7;">
+    No digital, a Nutrow usa dois modos visuais: <strong>branco</strong> para conteúdo técnico e educativo, e <strong>laranja</strong> para posts de impacto e resultado. Nunca misturar sem critério.
+  </p>
+
+  <div class="app-grid" style="margin-bottom:32px;">
+    <div class="post-sim white">
+      <div class="post-handle">@AGRONUTROW</div>
+      <div>
+        <div class="post-num">38 kg</div>
+        <div class="post-desc">ganho por animal em 90 dias com Nutrow Proteín</div>
+      </div>
+      <div class="post-cta">Ver resultado completo</div>
+    </div>
+    <div class="post-sim orange">
+      <div class="post-handle">@AGRONUTROW</div>
+      <div>
+        <div class="post-num">R$0,40</div>
+        <div class="post-desc">por animal por dia — nutrição completa</div>
+      </div>
+      <div class="post-cta">Calcule seu rebanho</div>
+    </div>
+    <div class="post-sim carbon">
+      <div class="post-handle">@AGRONUTROW</div>
+      <div>
+        <div class="post-num">5 kg</div>
+        <div class="post-desc">teste antes de comprometer. Nutrow Imuno.</div>
+      </div>
+      <div class="post-cta">Pedir amostra</div>
+    </div>
+    <div class="post-sim white">
+      <div class="post-handle">@AGRONUTROW</div>
+      <div>
+        <div style="font-family:var(--font-display);font-size:28px;color:var(--carbon);letter-spacing:1px;line-height:1.2;margin-bottom:8px;">Por que seu boi perde peso na seca?</div>
+        <div class="post-desc">Falta de proteína. Não é capim — é nutrição.</div>
+      </div>
+      <div class="post-cta">Saiba mais</div>
+    </div>
+  </div>
+
+  <div style="background:var(--off-white);border-radius:12px;padding:28px;">
+    <div style="font-family:var(--font-display);font-size:24px;letter-spacing:2px;color:var(--carbon);margin-bottom:20px;">REGRAS DO DIGITAL</div>
+    <div class="grid-3">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:8px;">INSTAGRAM @AGRONUTROW</div>
+        <div style="font-size:13px;color:var(--carbon-mid);line-height:1.8;">
+          Número grande = post laranja ou carbono<br>
+          Conteúdo técnico = post branco<br>
+          Sempre incluir @AGRONUTROW<br>
+          Resultado real > estética bonita
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:8px;">WHATSAPP</div>
+        <div style="font-size:13px;color:var(--carbon-mid);line-height:1.8;">
+          Tom próximo e direto<br>
+          Áudio de 1-2 min para explicar<br>
+          Foto ou vídeo do resultado real<br>
+          Nunca usar texto corporativo
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:8px;">URL</div>
+        <div style="font-size:13px;color:var(--carbon-mid);line-height:1.8;">
+          agronutrow.com.br<br>
+          Marca oficial: NUTROW<br>
+          URL descritiva para SEO<br>
+          Consistente em todos os canais
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 — O QUE NUNCA FAZER -->
+<div id="regras" class="section section-orange">
+  <div class="section-num">— 10</div>
+  <div class="section-title">O QUE<br>NUNCA FAZER</div>
+  <div class="divider-orange"></div>
+
+  <div class="grid-2">
+    <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:28px;">
+      <div style="font-family:var(--font-display);font-size:22px;color:white;letter-spacing:2px;margin-bottom:20px;">MARCA E LOGO</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.9);line-height:2.2;">
+        ✕ Nunca escrever "Nutrow" em caixa baixa<br>
+        ✕ Nunca distorcer as proporções do logo<br>
+        ✕ Nunca aplicar em fundo de foto sem sólido<br>
+        ✕ Nunca mudar as cores do logo<br>
+        ✕ Nunca adicionar efeitos (sombra, brilho, gradiente)
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:28px;">
+      <div style="font-family:var(--font-display);font-size:22px;color:white;letter-spacing:2px;margin-bottom:20px;">CORES</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.9);line-height:2.2;">
+        ✕ Nunca usar verde — é território dos concorrentes<br>
+        ✕ Nunca usar gradientes não aprovados<br>
+        ✕ Nunca usar cores fora da paleta oficial<br>
+        ✕ Nunca misturar laranja e carbono sem branco entre eles<br>
+        ✕ Nunca usar o laranja como cor de texto em fundo branco longo
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:28px;">
+      <div style="font-family:var(--font-display);font-size:22px;color:white;letter-spacing:2px;margin-bottom:20px;">COMUNICAÇÃO</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.9);line-height:2.2;">
+        ✕ Nunca dizer que o produto "cura" ou "trata" doenças<br>
+        ✕ Nunca dizer que "mata bicheira" — alegação proibida<br>
+        ✕ Nunca fazer promessa de resultado sem base técnica<br>
+        ✕ Nunca usar linguagem corporativa com o produtor<br>
+        ✕ Nunca inventar composições ou dosagens
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,0.15);border-radius:12px;padding:28px;">
+      <div style="font-family:var(--font-display);font-size:22px;color:white;letter-spacing:2px;margin-bottom:20px;">EMBALAGEM</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.9);line-height:2.2;">
+        ✕ Nunca usar etiqueta colorida — sempre branca<br>
+        ✕ Nunca omitir o número de registro MAPA<br>
+        ✕ Nunca alterar fórmula sem comunicar ao MAPA<br>
+        ✕ Nunca usar o carbono na linha padrão<br>
+        ✕ Nunca colocar alegações de medicamento em suplemento
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PÁGINA FINAL — IMPACTO -->
+<div style="background:#E8610A;page-break-before:always;padding:80px 60px;position:relative;overflow:hidden;min-height:600px;">
+
+  <!-- Elementos decorativos -->
+  <div style="position:absolute;bottom:-120px;right:-120px;width:500px;height:500px;border-radius:50%;background:rgba(0,0,0,0.08);"></div>
+  <div style="position:absolute;top:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.06);"></div>
+
+  <!-- Conteúdo central -->
+  <div style="position:relative;z-index:1;max-width:600px;">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:24px;">— MARCA REGISTRADA · 2026</div>
+
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:100px;color:#FFFFFF;letter-spacing:10px;line-height:0.9;margin-bottom:32px;">NUT<br>ROW</div>
+
+    <div style="height:3px;background:rgba(255,255,255,0.3);width:80px;margin-bottom:28px;"></div>
+
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:rgba(255,255,255,0.9);letter-spacing:3px;line-height:1.3;margin-bottom:20px;">O REBANHO SENTE.<br>O BOLSO AGRADECE.</div>
+
+    <div style="font-family:'DM Sans',sans-serif;font-size:14px;color:rgba(255,255,255,0.7);line-height:1.8;margin-bottom:48px;">
+      Nutrição animal de alta performance para bovinos de corte e leite.<br>
+      Do balde de 5kg até o saco de 30kg — resultado que aparece<br>
+      na balança e no bolso do produtor rural brasileiro.
+    </div>
+
+    <div style="display:flex;gap:32px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Website</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:white;letter-spacing:2px;">agronutrow.com.br</div>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Instagram</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:white;letter-spacing:2px;">@agronutrow</div>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Documento</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:white;letter-spacing:2px;">Brand Book v1.0 · 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logo grande decorativa no canto -->
+  <div style="position:absolute;bottom:60px;right:60px;font-family:'Bebas Neue',sans-serif;font-size:160px;color:rgba(255,255,255,0.06);letter-spacing:16px;line-height:1;text-align:right;">NUTROW</div>
+
+</div>
+
+<!-- FOOTER — integrado para não cortar -->
+<div class="doc-footer" style="page-break-inside:avoid;">
+  <div class="footer-logo">NUTROW</div>
+  <div class="footer-info">
+    Brand Book v1.0 · 2026<br>
+    <span>agronutrow.com.br</span> · @agronutrow<br>
+    Documento de uso interno e fornecedores aprovados
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTROW — Portfólio do Vendedor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E8610A;
+  --orange-light: #F5841F;
+  --orange-pale: #FEF0E6;
+  --carbon: #111111;
+  --carbon-mid: #2E2E2E;
+  --gray: #888888;
+  --gray-light: #CCCCCC;
+  --off-white: #F7F7F7;
+  --white: #FFFFFF;
+  --green: #16A34A;
+  --green-pale: #DCFCE7;
+  --red: #DC2626;
+  --red-pale: #FEE2E2;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-body); background: var(--white); color: var(--carbon); }
+
+/* COVER */
+.cover {
+  background: var(--carbon);
+  padding: 60px;
+  min-height: 320px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before { content:''; position:absolute; top:-80px;right:-80px;width:360px;height:360px;border-radius:50%;background:var(--orange);opacity:0.1; }
+.cover-left { position: relative; z-index: 1; }
+.cover-logo { font-family:var(--font-display);font-size:72px;color:var(--white);letter-spacing:6px;line-height:1; }
+.cover-logo span { color:var(--orange); }
+.cover-title { font-family:var(--font-display);font-size:28px;color:rgba(255,255,255,0.5);letter-spacing:4px;margin-top:4px; }
+.cover-right { text-align:right;position:relative;z-index:1; }
+.cover-badge { background:var(--orange);color:var(--white);padding:10px 20px;border-radius:6px;font-family:var(--font-mono);font-size:11px;letter-spacing:2px;display:inline-block;margin-bottom:12px; }
+.cover-info { font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,0.4);line-height:1.8; }
+
+/* NAV TABS */
+.nav-bar { background:var(--off-white);border-bottom:2px solid #EBEBEB;display:flex;overflow-x:auto;gap:0;position:sticky;top:0;z-index:100; }
+.nav-tab { padding:16px 24px;font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;color:var(--gray);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.2s;text-decoration:none; }
+.nav-tab:hover { color:var(--orange); }
+.nav-tab.active { color:var(--orange);border-bottom-color:var(--orange); }
+
+/* SECTIONS */
+.section { padding: 60px; border-bottom: 1px solid #EBEBEB; }
+.section:nth-child(odd) { background: var(--white); }
+.section:nth-child(even) { background: var(--off-white); }
+.section-carbon { background: var(--carbon) !important; }
+.section-orange { background: var(--orange) !important; }
+
+.sec-num { font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:3px;margin-bottom:6px; }
+.sec-title { font-family:var(--font-display);font-size:52px;letter-spacing:3px;line-height:1;margin-bottom:32px; }
+.sec-title-white { color: var(--white); }
+
+/* PRODUCT CARD */
+.product-section { padding: 0; border: none; background: var(--white) !important; }
+.product-hero {
+  padding: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  border-bottom: 1px solid #EBEBEB;
+}
+@media(max-width:800px){ .product-hero { grid-template-columns:1fr; padding:40px 30px; } }
+
+.product-badge { display:inline-block;padding:6px 14px;border-radius:4px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;margin-bottom:16px; }
+.badge-launch { background:var(--green-pale);color:var(--green); }
+.badge-soon { background:var(--orange-pale);color:var(--orange); }
+.badge-premium { background:#111;color:var(--orange); }
+
+.product-name { font-family:var(--font-display);font-size:64px;letter-spacing:4px;line-height:1;color:var(--carbon); }
+.product-line { font-family:var(--font-mono);font-size:12px;letter-spacing:3px;color:var(--orange);margin-top:6px;text-transform:uppercase; }
+.product-tagline { font-size:18px;color:var(--carbon-mid);line-height:1.6;margin-top:16px;font-weight:300; }
+
+.product-quick { margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.quick-stat { background:var(--off-white);border-radius:8px;padding:14px;text-align:center; }
+.quick-num { font-family:var(--font-display);font-size:28px;color:var(--orange);letter-spacing:1px; }
+.quick-label { font-family:var(--font-mono);font-size:9px;color:var(--gray);letter-spacing:1px;margin-top:2px; }
+
+/* PACK VISUAL PRODUCT */
+.pack-product {
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 24px 20px;
+  min-height: 280px;
+  position: relative;
+  overflow: hidden;
+}
+.pack-product::before { content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;border-radius:50%;opacity:0.08; }
+.pp-brand { font-family:var(--font-display);font-size:40px;letter-spacing:6px; }
+.pp-sub { font-family:var(--font-mono);font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-top:4px;opacity:0.6; }
+
+.etq-product {
+  width: 100%;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 16px;
+  border: 0.5px solid rgba(0,0,0,0.1);
+}
+.ep-brand { font-family:var(--font-display);font-size:20px;letter-spacing:3px;color:var(--carbon); }
+.ep-line { font-size:8px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-top:2px; }
+.ep-hr { height:0.5px;background:#EBEBEB;margin:8px 0; }
+.ep-specs { font-size:8px;color:#888;line-height:1.8; }
+.ep-specs strong { color:#333; }
+.ep-bottom { display:flex;justify-content:space-between;margin-top:6px; }
+.ep-kg { font-size:9px;color:var(--orange);font-weight:600; }
+.ep-mapa { font-size:7px;color:#CCC;letter-spacing:0.5px; }
+
+/* INFO BLOCKS */
+.info-grid { display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:48px 60px; }
+@media(max-width:700px){ .info-grid { grid-template-columns:1fr;padding:32px 30px; } }
+
+.info-block { }
+.info-label { font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #EBEBEB; }
+.info-text { font-size:14px;color:var(--carbon-mid);line-height:1.8; }
+.info-text li { margin-left:16px;margin-bottom:4px; }
+
+/* OBJEÇÕES */
+.obj-grid { display:grid;grid-template-columns:1fr;gap:12px;padding:0 60px 48px; }
+.obj-card { border-radius:10px;overflow:hidden;border:1px solid #EBEBEB; }
+.obj-q { background:var(--off-white);padding:14px 20px;font-size:14px;font-weight:500;color:var(--carbon-mid);border-bottom:1px solid #EBEBEB; }
+.obj-q::before { content:'❓ ';opacity:0.6; }
+.obj-a { background:var(--white);padding:14px 20px;font-size:14px;color:var(--carbon-mid);line-height:1.7;border-left:3px solid var(--orange); }
+
+/* COMPOSIÇÃO */
+.comp-table { width:100%;border-collapse:collapse; }
+.comp-table th { background:var(--carbon);color:var(--white);padding:12px 16px;text-align:left;font-family:var(--font-mono);font-size:10px;letter-spacing:1px; }
+.comp-table td { padding:11px 16px;border-bottom:1px solid #EBEBEB;font-size:13px;color:var(--carbon-mid); }
+.comp-table tr:nth-child(even) td { background:var(--off-white); }
+.comp-table td:first-child { font-weight:500; }
+.comp-table td:last-child { font-family:var(--font-mono);font-size:12px;color:var(--gray); }
+
+/* ROI CALC */
+.roi-box { background:var(--carbon);border-radius:12px;padding:32px;color:var(--white); }
+.roi-title { font-family:var(--font-display);font-size:32px;letter-spacing:2px;color:var(--orange);margin-bottom:20px; }
+.roi-row { display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08); }
+.roi-label { font-size:13px;color:rgba(255,255,255,0.6); }
+.roi-val { font-family:var(--font-mono);font-size:14px;color:var(--white); }
+.roi-total { display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;margin-top:8px; }
+.roi-total-label { font-size:16px;font-weight:600;color:var(--white); }
+.roi-total-val { font-family:var(--font-display);font-size:36px;color:var(--orange);letter-spacing:1px; }
+
+/* SEPARADOR DE PRODUTO */
+.prod-divider {
+  background: var(--carbon);
+  padding: 32px 60px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.pd-num { font-family:var(--font-display);font-size:80px;color:rgba(255,255,255,0.06);line-height:1; }
+.pd-info { }
+.pd-label { font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:3px; }
+.pd-name { font-family:var(--font-display);font-size:40px;color:var(--white);letter-spacing:3px;line-height:1; }
+
+/* EMBALAGENS DISPONÍVEIS */
+.emb-grid { display:flex;gap:16px;flex-wrap:wrap;padding:0 60px 48px; }
+.emb-item { text-align:center; }
+.emb-box {
+  border-radius:8px;
+  padding:12px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:80px;
+  min-height:80px;
+  margin-bottom:6px;
+}
+.emb-box.laranja { background:var(--orange); }
+.emb-box.carbon { background:var(--carbon); }
+.emb-kg { font-family:var(--font-display);font-size:22px;color:white;letter-spacing:1px; }
+.emb-tipo { font-size:8px;color:rgba(255,255,255,0.7);letter-spacing:1px; }
+.emb-label { font-size:11px;color:var(--gray); }
+.emb-price { font-family:var(--font-mono);font-size:11px;color:var(--orange);margin-top:2px; }
+
+/* RESUMO FINAL */
+.summary-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:48px 60px; }
+@media(max-width:800px){ .summary-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:500px){ .summary-grid { grid-template-columns:1fr; } }
+.sum-card { border-radius:12px;padding:24px;background:var(--white);border:1px solid #EBEBEB;border-top:4px solid var(--orange); }
+.sum-num { font-family:var(--font-display);font-size:48px;color:var(--orange);line-height:1;margin-bottom:4px; }
+.sum-name { font-size:14px;font-weight:600;color:var(--carbon);margin-bottom:8px; }
+.sum-desc { font-size:12px;color:var(--gray);line-height:1.6; }
+
+/* FOOTER */
+.doc-footer { background:var(--carbon);padding:36px 60px;display:flex;justify-content:space-between;align-items:center; }
+.df-logo { font-family:var(--font-display);font-size:28px;color:var(--white);letter-spacing:4px; }
+.df-info { font-family:var(--font-mono);font-size:10px;color:var(--gray);text-align:right;line-height:1.8; }
+.df-info span { color:var(--orange); }
+
+@media print { .nav-bar { display:none; } .prod-divider { page-break-before: always; } }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-left">
+    <div class="cover-logo">NUT<span>ROW</span></div>
+    <div class="cover-title">PORTFÓLIO DO VENDEDOR</div>
+  </div>
+  <div class="cover-right">
+    <div class="cover-badge">DOCUMENTO COMERCIAL</div>
+    <div class="cover-info">
+      Versão 1.0 · 2025<br>
+      USO INTERNO<br>
+      agronutrow.com.br
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <a href="#visao" class="nav-tab active">VISÃO GERAL</a>
+  <a href="#proteín" class="nav-tab">01 · PROTEÍN</a>
+  <a href="#mineral" class="nav-tab">02 · MINERAL</a>
+  <a href="#imuno" class="nav-tab">03 · IMUNO</a>
+  <a href="#leite" class="nav-tab">04 · LEITE</a>
+  <a href="#engorda" class="nav-tab">05 · ENGORDA MAX</a>
+  <a href="#resumo" class="nav-tab">RESUMO</a>
+</div>
+
+<!-- VISÃO GERAL -->
+<div id="visao" class="section">
+  <div class="sec-num">— VISÃO GERAL</div>
+  <div class="sec-title">LINHA NUTROW<br>COMPLETA</div>
+
+  <p style="font-size:16px;color:var(--gray);max-width:640px;line-height:1.7;margin-bottom:40px;">
+    A Nutrow nasce com 5 produtos estratégicos para cobrir as maiores dores do produtor bovino de corte e leite. Cada produto tem um propósito claro, um cliente certo, e um argumento de venda que não precisa de enrolação.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:48px;">
+    <div style="border-radius:10px;padding:20px;background:var(--carbon);color:var(--white);border-top:4px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:13px;letter-spacing:2px;color:var(--orange);margin-bottom:8px;">01</div>
+      <div style="font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--white);">PROTEÍN</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.6;">Sal proteinado 30%. Carro-chefe. Lançar primeiro.</div>
+      <div style="margin-top:10px;display:inline-block;background:var(--green);color:white;font-size:9px;padding:3px 8px;border-radius:3px;letter-spacing:1px;">LANÇAR AGORA</div>
+    </div>
+    <div style="border-radius:10px;padding:20px;background:var(--carbon);color:var(--white);border-top:4px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:13px;letter-spacing:2px;color:var(--orange);margin-bottom:8px;">02</div>
+      <div style="font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--white);">MINERAL</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.6;">Sal mineral completo. Uso 365 dias. Alta rotatividade.</div>
+      <div style="margin-top:10px;display:inline-block;background:var(--green);color:white;font-size:9px;padding:3px 8px;border-radius:3px;letter-spacing:1px;">LANÇAR AGORA</div>
+    </div>
+    <div style="border-radius:10px;padding:20px;background:var(--carbon);color:var(--white);border-top:4px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:13px;letter-spacing:2px;color:var(--orange);margin-bottom:8px;">03</div>
+      <div style="font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--white);">IMUNO</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.6;">Suporte imunológico. Maior margem. Linha premium.</div>
+      <div style="margin-top:10px;display:inline-block;background:var(--orange);color:white;font-size:9px;padding:3px 8px;border-radius:3px;letter-spacing:1px;">MÊS 2-3</div>
+    </div>
+    <div style="border-radius:10px;padding:20px;background:var(--carbon);color:var(--white);border-top:4px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:13px;letter-spacing:2px;color:var(--orange);margin-bottom:8px;">04</div>
+      <div style="font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--white);">LEITE</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.6;">Linha lactação. Para vacas em produção. Mês 3-4.</div>
+      <div style="margin-top:10px;display:inline-block;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-size:9px;padding:3px 8px;border-radius:3px;letter-spacing:1px;">MÊS 3-4</div>
+    </div>
+    <div style="border-radius:10px;padding:20px;background:var(--carbon);color:var(--white);border-top:4px solid var(--orange);">
+      <div style="font-family:var(--font-display);font-size:13px;letter-spacing:2px;color:var(--orange);margin-bottom:8px;">05</div>
+      <div style="font-family:var(--font-display);font-size:22px;letter-spacing:2px;color:var(--white);">ENGORDA</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.6;">Confinamento e semi-conf. Alto valor agregado.</div>
+      <div style="margin-top:10px;display:inline-block;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);font-size:9px;padding:3px 8px;border-radius:3px;letter-spacing:1px;">MÊS 4-6</div>
+    </div>
+  </div>
+
+  <div style="background:var(--orange-pale);border-radius:12px;padding:28px;border-left:4px solid var(--orange);">
+    <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">REGRA DE OURO DO VENDEDOR NUTROW</div>
+    <div style="font-size:15px;color:var(--carbon-mid);line-height:1.8;">
+      <strong>Nunca fale em preço do saco. Sempre fale em custo por animal por dia.</strong><br>
+      "R$80 o saco" parece caro. "R$0,40 por animal por dia" não parece nada.<br><br>
+      <strong>Primeiro diagnóstico. Depois produto.</strong><br>
+      Pergunte: quantas cabeças? Sistema? Fase? Maior problema hoje?<br>
+      Só depois recomende o produto certo. Vendedor que recomenda sem perguntar perde credibilidade.<br><br>
+      <strong>Ofereça o teste primeiro.</strong><br>
+      Balde 5kg ou saco 10kg. Barreira baixa. Resultado em 30 dias. Recompra certa.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PRODUTO 01 — NUTROW PROTEÍN
+════════════════════════════════════════════════ -->
+<div id="proteín">
+<div class="prod-divider">
+  <div class="pd-num">01</div>
+  <div class="pd-info">
+    <div class="pd-label">PRODUTO 01 — CARRO-CHEFE</div>
+    <div class="pd-name">NUTROW PROTEÍN</div>
+  </div>
+  <div style="margin-left:auto;background:var(--green);color:white;padding:8px 18px;border-radius:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;">LANÇAR AGORA</div>
+</div>
+
+<div class="product-hero">
+  <div>
+    <div class="product-badge badge-launch">✓ PRODUTO DE ENTRADA — MAIOR DEMANDA</div>
+    <div class="product-name">NUTROW<br>PROTEÍN</div>
+    <div class="product-line">Sal Mineral Proteinado 30% PB · Bovinos de Corte e Leite</div>
+    <div class="product-tagline">O produto mais vendido do Brasil no período da seca. Resolve o problema número 1 do produtor: boi que perde peso entre abril e setembro.</div>
+    <div class="product-quick">
+      <div class="quick-stat">
+        <div class="quick-num">30%</div>
+        <div class="quick-label">Proteína bruta</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">250g</div>
+        <div class="quick-label">GMD potencial</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">R$0,40</div>
+        <div class="quick-label">Animal/dia</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="pack-product" style="background:#E8610A;">
+      <div class="pp-brand" style="color:white;">NUTROW</div>
+      <div class="pp-sub" style="color:rgba(255,255,255,0.7);">Nutrição Animal</div>
+      <div class="etq-product">
+        <div class="ep-brand">NUTROW</div>
+        <div class="ep-line">Proteín Forte</div>
+        <div class="ep-hr"></div>
+        <div class="ep-specs">
+          <strong>Bovinos · Corte e Leite · A pasto</strong><br>
+          Proteína Bruta mín. 300g/kg<br>
+          Fósforo mín. 40g/kg<br>
+          Cálcio mín. 100g/kg<br>
+          Ureia máx. 150g/kg<br>
+          Sódio mín. 100g/kg<br>
+          Zinco mín. 1.000mg/kg
+        </div>
+        <div class="ep-hr"></div>
+        <div class="ep-bottom">
+          <div class="ep-kg">25 KG</div>
+          <div class="ep-mapa">MAPA Nº 000/00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-block">
+    <div class="info-label">Para quem é esse produto</div>
+    <div class="info-text">
+      Produtor de bovinos de corte ou leite que cria animais a pasto. Qualquer tamanho de rebanho — de 5 a 200 cabeças. Especialmente para quem está no período da seca (abril a setembro) e vê o boi perder peso ou não ganhar o esperado.
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Quando vende mais</div>
+    <div class="info-text">
+      Pico de abril a setembro — período da seca no Brasil central. Mas tem demanda o ano todo porque produtores que entendem de nutrição usam a versão "época das águas" com menos proteína. Produto de recompra mensal ou bimestral.
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">O que o produto faz</div>
+    <div class="info-text">
+      Fornece proteína que o pasto seco não tem. Quando o animal recebe proteína via suplemento, aumenta o consumo e a digestibilidade da forragem disponível. Resultado: o boi para de perder peso e começa a ganhar — mesmo na seca.
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Como usar</div>
+    <div class="info-text">
+      Cocho coberto à vontade ou controlado. Consumo médio: 100g por 100kg de peso vivo por dia. Animal de 400kg consome ~400g/dia. Não precisa misturar com nada — está pronto para uso. Adaptar gradualmente nos primeiros 15 dias.
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Diferencial competitivo</div>
+    <div class="info-text">
+      Formulação com alto teor de zinco orgânico para imunidade. Ureia controlada para segurança. Cálcio e fósforo equilibrados. Embalagem laranja que destaca na prateleira. Disponível em balde 5kg — entrada acessível para o pequeno produtor.
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Embalagens disponíveis</div>
+    <div class="info-text">
+      • Balde 5kg (laranja) — teste e entrada<br>
+      • Saco 10kg (laranja) — pequeno produtor<br>
+      • Saco 25kg (laranja) — padrão de mercado<br>
+      • Saco 30kg (laranja) — grande volume
+    </div>
+  </div>
+</div>
+
+<div style="padding:0 60px 32px;">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #EBEBEB;">COMPOSIÇÃO GARANTIDA (REFERÊNCIA — SUJEITA A FORMULAÇÃO FINAL DO RT)</div>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Nutriente</th><th>Quantidade mínima</th><th>Função no animal</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Proteína Bruta</td><td>mín. 300g/kg</td><td>Ganho de peso, manutenção muscular, produção de leite</td></tr>
+      <tr><td>Ureia</td><td>máx. 150g/kg</td><td>Fonte de nitrogênio não proteico — complemento proteico</td></tr>
+      <tr><td>Fósforo (P)</td><td>mín. 40g/kg</td><td>Metabolismo energético, formação óssea, reprodução</td></tr>
+      <tr><td>Cálcio (Ca)</td><td>mín. 100g/kg</td><td>Formação óssea, contração muscular, produção de leite</td></tr>
+      <tr><td>Sódio (Na)</td><td>mín. 100g/kg</td><td>Palatabilidade, equilíbrio eletrolítico</td></tr>
+      <tr><td>Magnésio (Mg)</td><td>mín. 3g/kg</td><td>Metabolismo energético, função muscular</td></tr>
+      <tr><td>Enxofre (S)</td><td>mín. 5g/kg</td><td>Síntese de aminoácidos, metabolismo da ureia</td></tr>
+      <tr><td>Zinco (Zn)</td><td>mín. 1.000mg/kg</td><td>Imunidade, cicatrização, reprodução</td></tr>
+      <tr><td>Cobre (Cu)</td><td>mín. 200mg/kg</td><td>Formação de hemoglobina, imunidade</td></tr>
+      <tr><td>Manganês (Mn)</td><td>mín. 500mg/kg</td><td>Reprodução, formação óssea</td></tr>
+      <tr><td>Selênio (Se)</td><td>mín. 3mg/kg</td><td>Imunidade, função muscular</td></tr>
+      <tr><td>Vitamina A</td><td>mín. 80.000UI/kg</td><td>Imunidade, visão, reprodução</td></tr>
+      <tr><td>Vitamina D3</td><td>mín. 20.000UI/kg</td><td>Absorção de Ca e P, saúde óssea</td></tr>
+      <tr><td>Vitamina E</td><td>mín. 500UI/kg</td><td>Antioxidante, imunidade, reprodução</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="padding:0 60px 48px;">
+  <div class="roi-box">
+    <div class="roi-title">CÁLCULO DE ROI — NUTROW PROTEÍN</div>
+    <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:20px;">Exemplo: rebanho de 50 cabeças, 400kg médios, 90 dias de uso</div>
+    <div class="roi-row"><span class="roi-label">Consumo por animal por dia</span><span class="roi-val">400g</span></div>
+    <div class="roi-row"><span class="roi-label">Custo por animal por dia (referência)</span><span class="roi-val">~R$0,40</span></div>
+    <div class="roi-row"><span class="roi-label">Custo total por animal em 90 dias</span><span class="roi-val">~R$36,00</span></div>
+    <div class="roi-row"><span class="roi-label">Custo total rebanho 50 cabeças em 90 dias</span><span class="roi-val">~R$1.800,00</span></div>
+    <div class="roi-row"><span class="roi-label">GMD esperado com Nutrow Proteín na seca</span><span class="roi-val">150-250g/animal/dia</span></div>
+    <div class="roi-row"><span class="roi-label">Ganho de peso por animal em 90 dias</span><span class="roi-val">~14 a 22kg</span></div>
+    <div class="roi-row"><span class="roi-label">Ganho total rebanho de 50 cab em 90 dias</span><span class="roi-val">700 a 1.100kg</span></div>
+    <div class="roi-row"><span class="roi-label">Em arrobas (15kg = 1@)</span><span class="roi-val">47 a 73@</span></div>
+    <div class="roi-row"><span class="roi-label">Valor por arroba (referência)</span><span class="roi-val">~R$200,00</span></div>
+    <div class="roi-total">
+      <span class="roi-total-label">Retorno estimado sobre o investimento</span>
+      <span class="roi-total-val">5x a 8x</span>
+    </div>
+    <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:8px;">* Valores de referência. Resultados variam conforme raça, pasto disponível e manejo. Usar cotação atual da arroba ao apresentar.</div>
+  </div>
+</div>
+
+<div class="obj-grid">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">RESPOSTAS PARA OBJEÇÕES — NUTROW PROTEÍN</div>
+  <div class="obj-card">
+    <div class="obj-q">Está muito caro</div>
+    <div class="obj-a">Caro comparado com quê? R$0,40 por animal por dia é menos que uma bala. E seu boi que não come esse suplemento vai perder 150g de GMD por dia na seca. Em 90 dias, são quase 14kg que não viraram arroba. Faz a conta: quanto vale 14kg de carcaça?</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Nunca usei proteinado, não sei se funciona</div>
+    <div class="obj-a">Exatamente por isso a gente começa pequeno. Me deixa deixar um balde de 5kg com o senhor. Escolhe 10 animais, separa. Pesa agora, pesa daqui 30 dias. O senhor me diz o resultado. Se não funcionar, não precisa comprar mais. Se funcionar — e vai funcionar — a gente faz o pedido certo.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Já uso outra marca</div>
+    <div class="obj-a">Ótimo. O senhor já tem o hábito, isso é o mais importante. O que eu peço é só uma comparação. Deixa 5kg comigo por 30 dias em 10 animais separados. O senhor compara o ganho. Se a outra marca for melhor, continua nela. Se a Nutrow for igual ou melhor, a gente conversa sobre preço e condição.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Meu gado rejeita sal proteinado</div>
+    <div class="obj-a">Acontece nas primeiras semanas — é normal. A gente resolve isso misturando com um pouco de sal branco na adaptação. Começa 50/50 na primeira semana, vai reduzindo o sal branco gradual. Em 15 dias o animal já come normal. Tenho o protocolo de adaptação aqui se o senhor quiser.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">E no período das águas, também precisa?</div>
+    <div class="obj-a">Na seca é onde o Proteín faz mais diferença, mas boi que tem genética boa e boa pastagem nas águas também responde bem. A diferença é que nas águas o pasto já tem mais proteína, então a resposta é menor. A maioria dos clientes usa o Proteín na seca inteira e migra pro Mineral nas águas. A gente monta esse calendário junto.</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PRODUTO 02 — NUTROW MINERAL
+════════════════════════════════════════════════ -->
+<div id="mineral">
+<div class="prod-divider">
+  <div class="pd-num">02</div>
+  <div class="pd-info">
+    <div class="pd-label">PRODUTO 02 — ROTATIVIDADE 365 DIAS</div>
+    <div class="pd-name">NUTROW MINERAL</div>
+  </div>
+  <div style="margin-left:auto;background:var(--green);color:white;padding:8px 18px;border-radius:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;">LANÇAR AGORA</div>
+</div>
+
+<div class="product-hero">
+  <div>
+    <div class="product-badge badge-launch">✓ PRODUTO DE FIDELIZAÇÃO — USO ANUAL</div>
+    <div class="product-name">NUTROW<br>MINERAL</div>
+    <div class="product-line">Suplemento Mineral Completo · Bovinos de Corte e Leite</div>
+    <div class="product-tagline">O produto que cria recompra mensal. Todo produtor precisa de mineral 12 meses por ano. É a porta de entrada mais fácil — porque o cliente já compra, só precisa trocar de marca.</div>
+    <div class="product-quick">
+      <div class="quick-stat">
+        <div class="quick-num">365</div>
+        <div class="quick-label">Dias por ano</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">14+</div>
+        <div class="quick-label">Minerais e vitaminas</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">R$0,20</div>
+        <div class="quick-label">Animal/dia</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="pack-product" style="background:#E8610A;">
+      <div class="pp-brand" style="color:white;">NUTROW</div>
+      <div class="pp-sub" style="color:rgba(255,255,255,0.7);">Nutrição Animal</div>
+      <div class="etq-product">
+        <div class="ep-brand">NUTROW</div>
+        <div class="ep-line">Mineral Total</div>
+        <div class="ep-hr"></div>
+        <div class="ep-specs">
+          <strong>Bovinos · Corte e Leite · Todo o ano</strong><br>
+          Cálcio mín. 120g/kg<br>
+          Fósforo mín. 87g/kg<br>
+          Magnésio mín. 5g/kg<br>
+          Zinco mín. 1.200mg/kg<br>
+          Cobre mín. 300mg/kg<br>
+          Selênio mín. 5mg/kg<br>
+          Vitaminas A, D3 e E
+        </div>
+        <div class="ep-hr"></div>
+        <div class="ep-bottom">
+          <div class="ep-kg">25 KG</div>
+          <div class="ep-mapa">MAPA Nº 000/00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-block">
+    <div class="info-label">Para quem é esse produto</div>
+    <div class="info-text">Todo produtor de bovinos. Sem exceção. Gado a pasto em qualquer região do Brasil tem deficiência mineral — é uma questão de solo e forragem. O Nutrow Mineral cobre essa deficiência 365 dias por ano.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Quando vende</div>
+    <div class="info-text">O ano inteiro. Essa é a grande vantagem em relação ao Proteín. Enquanto o proteinado tem pico na seca, o mineral é constante. Cria previsibilidade de receita para a Nutrow e de abastecimento para o produtor.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">O que o produto faz</div>
+    <div class="info-text">Repõe minerais e vitaminas que o pasto e a forragem não fornecem em quantidade suficiente. Sem mineral adequado: o animal para de crescer, reprodução cai, imunidade baixa, aparece doença. Com mineral: animal funcionando no potencial.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Como usar</div>
+    <div class="info-text">Cocho coberto à vontade. Consumo médio: 50 a 80g por animal por dia. O próprio animal regula o consumo. Não mistura com sal branco — já tem sódio na formulação. Reabastecer o cocho a cada 2 a 3 dias.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Diferencial competitivo</div>
+    <div class="info-text">Formulação completa com microminerais orgânicos de alta biodisponibilidade. Vitaminas A, D3 e E em nível terapêutico. Embalagem laranja que chama atenção. Disponível em saco 10kg — para pequeno produtor que compra pouco de cada vez.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Embalagens disponíveis</div>
+    <div class="info-text">
+      • Saco 10kg (laranja) — pequeno produtor<br>
+      • Saco 25kg (laranja) — padrão de mercado<br>
+      • Saco 30kg (laranja) — grande volume<br>
+      <span style="color:var(--gray);">Balde 5kg disponível como amostra</span>
+    </div>
+  </div>
+</div>
+
+<div style="padding:0 60px 48px;">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #EBEBEB;">COMPOSIÇÃO GARANTIDA (REFERÊNCIA — SUJEITA A FORMULAÇÃO FINAL DO RT)</div>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Nutriente</th><th>Quantidade mínima</th><th>Por que é importante</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cálcio (Ca)</td><td>mín. 120g/kg</td><td>Ossos, leite, coágulo sanguíneo, contração muscular</td></tr>
+      <tr><td>Fósforo (P)</td><td>mín. 87g/kg</td><td>Energia, formação óssea, metabolismo. Deficiência = prejuízo grave</td></tr>
+      <tr><td>Magnésio (Mg)</td><td>mín. 5g/kg</td><td>Metabolismo, sistema nervoso, prevenção de tetania</td></tr>
+      <tr><td>Sódio (Na)</td><td>mín. 150g/kg</td><td>Palatabilidade, equilíbrio hídrico</td></tr>
+      <tr><td>Enxofre (S)</td><td>mín. 8g/kg</td><td>Aminoácidos sulfurados, pelo e casco</td></tr>
+      <tr><td>Zinco (Zn)</td><td>mín. 1.200mg/kg</td><td>Imunidade, cicatrização, casco, reprodução</td></tr>
+      <tr><td>Cobre (Cu)</td><td>mín. 300mg/kg</td><td>Hemoglobina, pelagem, imunidade</td></tr>
+      <tr><td>Manganês (Mn)</td><td>mín. 600mg/kg</td><td>Reprodução, ossos, enzimas</td></tr>
+      <tr><td>Cobalto (Co)</td><td>mín. 5mg/kg</td><td>Síntese de Vitamina B12 no rúmen</td></tr>
+      <tr><td>Iodo (I)</td><td>mín. 30mg/kg</td><td>Tireoide, metabolismo, reprodução</td></tr>
+      <tr><td>Selênio (Se)</td><td>mín. 5mg/kg</td><td>Antioxidante, imunidade, músculo, reprodução</td></tr>
+      <tr><td>Vitamina A</td><td>mín. 100.000UI/kg</td><td>Imunidade, visão, reprodução, crescimento</td></tr>
+      <tr><td>Vitamina D3</td><td>mín. 25.000UI/kg</td><td>Absorção de Ca e P, saúde óssea</td></tr>
+      <tr><td>Vitamina E</td><td>mín. 800UI/kg</td><td>Antioxidante, imunidade, reprodução</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="obj-grid">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">RESPOSTAS PARA OBJEÇÕES — NUTROW MINERAL</div>
+  <div class="obj-card">
+    <div class="obj-q">Já tenho um mineral que uso há anos</div>
+    <div class="obj-a">Ótimo que o senhor suplementa. O que eu peço é simples: me deixa comparar a composição do que o senhor usa com o Nutrow Mineral. Muitos produtores descobrem que estão pagando pelo saco, não pelo mineral. O Nutrow tem [destaque do diferencial]. Quer ver a tabela comparativa?</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Meu boi não come sal mineral</div>
+    <div class="obj-a">Três possibilidades: o cocho está molhado ou sujo, o produto está velho, ou o animal nunca foi adaptado. Mineral bom é consumido. Se o boi não come, tem algo errado no fornecimento. Me conta como o senhor fornece — posso ajudar a resolver isso hoje.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Para que serve o mineral se o boi está a pasto?</div>
+    <div class="obj-a">O pasto brasileiro — especialmente no cerrado e em solos degradados — é deficiente em fósforo, zinco, selênio e cobre. O boi come capim mas não absorve esses minerais em quantidade suficiente. O resultado aparece devagar: reprodução fraca, animal que não cresce, imunidade baixa. Não é falta de capim — é falta de mineral.</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PRODUTO 03 — NUTROW IMUNO
+════════════════════════════════════════════════ -->
+<div id="imuno">
+<div class="prod-divider">
+  <div class="pd-num">03</div>
+  <div class="pd-info">
+    <div class="pd-label">PRODUTO 03 — MAIOR MARGEM · LINHA PREMIUM</div>
+    <div class="pd-name">NUTROW IMUNO</div>
+  </div>
+  <div style="margin-left:auto;background:var(--orange);color:white;padding:8px 18px;border-radius:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;">MÊS 2-3</div>
+</div>
+
+<div class="product-hero">
+  <div>
+    <div class="product-badge badge-premium">★ LINHA PREMIUM — MAIOR MARGEM</div>
+    <div class="product-name">NUTROW<br>IMUNO</div>
+    <div class="product-line">Suporte Imunológico e Sanidade Animal · Bovinos</div>
+    <div class="product-tagline">Para o produtor que já perdeu animal para doença, bicheira ou verminose e não quer repetir. Animal saudável não gasta com veterinário. Esse é o argumento. Essa é a venda.</div>
+    <div class="product-quick">
+      <div class="quick-stat">
+        <div class="quick-num">Se+</div>
+        <div class="quick-label">Selênio orgânico</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">Zn+</div>
+        <div class="quick-label">Zinco orgânico</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">3x</div>
+        <div class="quick-label">Vit. E vs padrão</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="pack-product" style="background:#111111;border:1px solid #333;">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);"></div>
+      <div class="pp-brand" style="color:white;margin-top:8px;">NUTROW</div>
+      <div class="pp-sub" style="color:var(--orange);">Linha Premium</div>
+      <div class="etq-product">
+        <div class="ep-brand">NUTROW</div>
+        <div class="ep-line">Imuno Max</div>
+        <div class="ep-hr"></div>
+        <div class="ep-specs">
+          <strong>Bovinos · Suporte Imunológico</strong><br>
+          Selênio orgânico mín. 15mg/kg<br>
+          Vitamina E mín. 2.000UI/kg<br>
+          Zinco orgânico mín. 1.800mg/kg<br>
+          Vitamina A mín. 150.000UI/kg<br>
+          Cobre mín. 400mg/kg<br>
+          Cálcio mín. 100g/kg
+        </div>
+        <div class="ep-hr"></div>
+        <div class="ep-bottom">
+          <div class="ep-kg">5 KG · 25 KG</div>
+          <div class="ep-mapa">MAPA Nº 000/00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-block">
+    <div class="info-label">Para quem é esse produto</div>
+    <div class="info-text">Produtor que teve perdas por doenças, mortalidade ou gasto alto com veterinário. Também para quem tem animais em situação de estresse: desmama, transporte, troca de pasto, período da seca, verão com bicheira. Qualquer rebanho se beneficia.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">O que o produto faz</div>
+    <div class="info-text">Fortalece o sistema imunológico via nutrição. Selênio orgânico + Vitamina E atuam como antioxidantes potentes. Zinco orgânico melhora a resposta imune e a cicatrização. Vitamina A elevada suporta mucosas e resistência a infecções. Não é medicamento — é prevenção via nutrição.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">⚠️ ATENÇÃO — O que nunca dizer</div>
+    <div class="info-text" style="color:var(--red);">
+      NUNCA dizer que o produto "cura bicheira", "elimina parasitas" ou "trata doenças". Isso é alegação de medicamento — proibida para suplemento.<br><br>
+      <span style="color:var(--carbon-mid);">SEMPRE dizer: "suporta o sistema imunológico", "fortalece a resistência do animal", "animal nutrido resiste melhor".</span>
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Como usar</div>
+    <div class="info-text">Pode ser fornecido em cocho junto com o sal mineral ou proteinado, ou como suplemento separado. Consumo: 50 a 80g por animal por dia. Para situações de estresse (desmama, transporte): aumentar para 100g durante 15 dias. Sempre seguir a orientação do RT.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Argumento de venda principal</div>
+    <div class="info-text" style="font-style:italic;color:var(--orange);">"Animal saudável não chama veterinário. Uma chamada de veterinário custa mais do que 3 meses de Nutrow Imuno. É prevenção que aparece no bolso."</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Embalagens disponíveis</div>
+    <div class="info-text">
+      • Balde 5kg (carbono) — linha premium, alta percepção de valor<br>
+      • Saco 25kg (carbono) — uso continuado<br>
+      <span style="color:var(--gray);">Embalagem carbono diferencia visualmente da linha padrão</span>
+    </div>
+  </div>
+</div>
+
+<div class="obj-grid">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">RESPOSTAS PARA OBJEÇÕES — NUTROW IMUNO</div>
+  <div class="obj-card">
+    <div class="obj-q">Isso não mata bicheira né?</div>
+    <div class="obj-a">Não — e é importante ser honesto nisso. Bicheira é larva instalada, precisa de tratamento tópico específico. O que o Nutrow Imuno faz é fortalecer o sistema imunológico do animal para que ele seja menos vulnerável. Animal bem nutrido tem cicatrização mais rápida, feridas menores, menos probabilidade de infestar. É prevenção, não remédio.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">É caro para ser só imunidade</div>
+    <div class="obj-a">Entendo. Mas vamos calcular: uma chamada de veterinário para tratar um animal com infecção ou bicheira grave custa em média R$300 a R$500. Um balde de Nutrow Imuno de 5kg dura 2 meses para 1 animal e custa bem menos que isso. Estamos falando de prevenção com custo menor que um tratamento.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Não sei se meu gado precisa disso</div>
+    <div class="obj-a">Me conta: o senhor teve perda de animal nos últimos 12 meses? Gasto alto com veterinário? Animal que demora a se recuperar de ferida ou doença? Se sim, o rebanho está respondendo ao estresse com imunidade baixa. O Nutrow Imuno é exatamente para esse cenário. Se o senhor nunca perdeu animal e nunca chamou veterinário — provavelmente não precisa por agora.</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PRODUTO 04 — NUTROW LEITE
+════════════════════════════════════════════════ -->
+<div id="leite">
+<div class="prod-divider">
+  <div class="pd-num">04</div>
+  <div class="pd-info">
+    <div class="pd-label">PRODUTO 04 — LINHA LACTAÇÃO</div>
+    <div class="pd-name">NUTROW LEITE</div>
+  </div>
+  <div style="margin-left:auto;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);padding:8px 18px;border-radius:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;">MÊS 3-4</div>
+</div>
+
+<div class="product-hero">
+  <div>
+    <div class="product-badge badge-soon">→ LANÇAR NO MÊS 3-4</div>
+    <div class="product-name">NUTROW<br>LEITE</div>
+    <div class="product-line">Suplemento Mineral Vitamínico para Vacas em Lactação · Bovinos Leiteiros</div>
+    <div class="product-tagline">Para o produtor de leite que quer mais litros por vaca sem aumentar o concentrado. A nutrição mineral correta na lactação é o fator mais negligenciado e o de maior retorno.</div>
+    <div class="product-quick">
+      <div class="quick-stat">
+        <div class="quick-num">Ca+P</div>
+        <div class="quick-label">Elevados para leite</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">Nia.</div>
+        <div class="quick-label">Niacina lactação</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">R$0,50</div>
+        <div class="quick-label">Vaca/dia</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="pack-product" style="background:#E8610A;">
+      <div class="pp-brand" style="color:white;">NUTROW</div>
+      <div class="pp-sub" style="color:rgba(255,255,255,0.7);">Nutrição Animal</div>
+      <div class="etq-product">
+        <div class="ep-brand">NUTROW</div>
+        <div class="ep-line">Leite Pro</div>
+        <div class="ep-hr"></div>
+        <div class="ep-specs">
+          <strong>Bovinos Leiteiros · Lactação</strong><br>
+          Cálcio mín. 180g/kg<br>
+          Fósforo mín. 120g/kg<br>
+          Niacina mín. 2.000mg/kg<br>
+          Vitamina E mín. 1.000UI/kg<br>
+          Selênio mín. 8mg/kg<br>
+          Zinco mín. 1.500mg/kg
+        </div>
+        <div class="ep-hr"></div>
+        <div class="ep-bottom">
+          <div class="ep-kg">25 KG</div>
+          <div class="ep-mapa">MAPA Nº 000/00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-block">
+    <div class="info-label">Para quem é esse produto</div>
+    <div class="info-text">Produtor de leite com vacas em lactação — Gir leiteiro, Girolando, Holandesa, Jersey. Especialmente para rebanhos onde a produção por vaca está abaixo do potencial da raça. Também para vacas no período de transição (pré e pós-parto).</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">O que o produto faz</div>
+    <div class="info-text">Repõe cálcio e fósforo em quantidade elevada — a vaca em lactação drena esses minerais para o leite. A Niacina melhora o metabolismo energético e suporta a produção. Vitamina E e Selênio protegem contra estresse oxidativo da lactação intensa.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Argumento de venda</div>
+    <div class="info-text" style="font-style:italic;color:var(--orange);">"Sua vaca produz leite com o mineral do próprio osso se você não repor. Isso causa hipocalcemia, febre do leite, queda de produção. O Nutrow Leite garante que ela tenha o mineral pra fazer leite sem estragar o próprio corpo."</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Como usar</div>
+    <div class="info-text">Cocho à vontade para vacas em lactação. Consumo médio: 60 a 100g/animal/dia. Para pré-parto (últimos 21 dias): aumentar para 120g/dia. Pode ser misturado com concentrado ou fornecido separado no cocho coberto. Não misturar com cal ou bicarbonato.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Sinal de que o produtor precisa</div>
+    <div class="info-text">
+      • Vaca caída após o parto (febre do leite / hipocalcemia)<br>
+      • Queda brusca de produção no pico de lactação<br>
+      • Retenção de placenta pós-parto<br>
+      • Mastite recorrente<br>
+      • Vacas secas com condição corporal ruim
+    </div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Embalagens disponíveis</div>
+    <div class="info-text">
+      • Saco 10kg (laranja) — pequeno produtor leiteiro<br>
+      • Saco 25kg (laranja) — padrão mercado<br>
+      • Saco 30kg (laranja) — grande produtor leiteiro
+    </div>
+  </div>
+</div>
+
+<div class="obj-grid">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">RESPOSTAS PARA OBJEÇÕES — NUTROW LEITE</div>
+  <div class="obj-card">
+    <div class="obj-q">Já uso sal mineral normal nas vacas leiteiras</div>
+    <div class="obj-a">Sal mineral padrão é formulado para manutenção — não para lactação. Vaca em produção tem exigência de cálcio 3x maior que vaca seca. Se o senhor está usando mineral de corte em vaca leiteira, ela está no limite. O Nutrow Leite tem Ca e P calibrados pra lactação, mais Niacina que o mineral padrão não tem.</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Minha vaca já produz bem</div>
+    <div class="obj-a">Ótimo. Mas produz quanto do potencial dela? Girolando bem manejada faz 20 litros. Se está fazendo 14, tem espaço. A diferença muitas vezes é mineral. Não estou dizendo que vai dobrar — mas 2 a 3 litros a mais por vaca por dia, em 20 vacas, são 40 a 60 litros a mais por dia. Faz a conta no preço do leite.</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PRODUTO 05 — NUTROW ENGORDA MAX
+════════════════════════════════════════════════ -->
+<div id="engorda">
+<div class="prod-divider">
+  <div class="pd-num">05</div>
+  <div class="pd-info">
+    <div class="pd-label">PRODUTO 05 — CONFINAMENTO E SEMI-CONFINAMENTO</div>
+    <div class="pd-name">NUTROW ENGORDA MAX</div>
+  </div>
+  <div style="margin-left:auto;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);padding:8px 18px;border-radius:6px;font-family:var(--font-mono);font-size:10px;letter-spacing:2px;">MÊS 4-6</div>
+</div>
+
+<div class="product-hero">
+  <div>
+    <div class="product-badge badge-premium">★ LINHA PREMIUM — CONFINAMENTO</div>
+    <div class="product-name">NUTROW<br>ENGORDA MAX</div>
+    <div class="product-line">Suplemento Mineral para Bovinos em Confinamento · Corte</div>
+    <div class="product-tagline">Para o produtor que confina ou semi-confina e precisa extrair o máximo de conversão alimentar. Produto de alto valor agregado, cliente exigente, maior ticket médio.</div>
+    <div class="product-quick">
+      <div class="quick-stat">
+        <div class="quick-num">Zn+</div>
+        <div class="quick-label">Zinco alto</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">VitE</div>
+        <div class="quick-label">3.000UI/kg</div>
+      </div>
+      <div class="quick-stat">
+        <div class="quick-num">GMD</div>
+        <div class="quick-label">Suporte máximo</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="pack-product" style="background:#111111;border:1px solid #333;">
+      <div style="position:absolute;top:0;left:0;right:0;height:4px;background:var(--orange);"></div>
+      <div class="pp-brand" style="color:white;margin-top:8px;">NUTROW</div>
+      <div class="pp-sub" style="color:var(--orange);">Engorda Max</div>
+      <div class="etq-product">
+        <div class="ep-brand">NUTROW</div>
+        <div class="ep-line">Engorda Max</div>
+        <div class="ep-hr"></div>
+        <div class="ep-specs">
+          <strong>Bovinos Confinamento · Corte</strong><br>
+          Zinco orgânico mín. 2.400mg/kg<br>
+          Vitamina E mín. 3.000UI/kg<br>
+          Selênio orgânico mín. 20mg/kg<br>
+          Cálcio mín. 80g/kg<br>
+          Fósforo mín. 50g/kg<br>
+          Vitamina A mín. 120.000UI/kg
+        </div>
+        <div class="ep-hr"></div>
+        <div class="ep-bottom">
+          <div class="ep-kg">25 KG</div>
+          <div class="ep-mapa">MAPA Nº 000/00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-block">
+    <div class="info-label">Para quem é esse produto</div>
+    <div class="info-text">Pecuarista que confina ou semi-confina bovinos de corte para abate. Busca máximo de GMD com eficiência na conversão alimentar. Produtor mais técnico, mais exigente e com maior poder de compra. Ticket médio mais alto.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">O que o produto faz</div>
+    <div class="info-text">Suporta o metabolismo acelerado do confinamento. Zinco orgânico em alta concentração melhora a conversão alimentar e reduz problemas de casco — comum no confinamento. Vitamina E e Selênio protegem contra estresse oxidativo de dietas com alta energia.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Diferencial vs. mineral padrão</div>
+    <div class="info-text">Animal em confinamento come dieta de alta energia — milho, bagaço, silagem. Isso gera estresse oxidativo. O mineral padrão não tem antioxidantes em nível suficiente. O Engorda Max tem Zinco, Vitamina E e Selênio em concentrações 2 a 3x maiores que o mineral padrão.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Como usar</div>
+    <div class="info-text">Misturar na ração total ou fornecer no cocho separado. Consumo: 50 a 80g por animal por dia. Para confinamento de alta performance: seguir o protocolo do zootecnista responsável pelo lote. Não substituir o ionóforo — é complemento mineral.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">⚠️ Atenção importante</div>
+    <div class="info-text" style="color:var(--carbon-mid);">Ionóforos (Monensina, Salinomicina) são aditivos com registro específico. O Nutrow Engorda Max é suplemento mineral — não contém ionóforo. Se o produtor quiser ionóforo na dieta, precisa de produto com registro específico e RT. Não prometer algo que o produto não tem.</div>
+  </div>
+  <div class="info-block">
+    <div class="info-label">Embalagens disponíveis</div>
+    <div class="info-text">
+      • Saco 25kg (carbono) — linha premium<br>
+      • Saco 30kg (carbono) — confinamento grande<br>
+      <span style="color:var(--gray);">Big bag 500kg disponível para escala</span>
+    </div>
+  </div>
+</div>
+
+<div class="obj-grid">
+  <div style="font-family:var(--font-mono);font-size:10px;color:var(--orange);letter-spacing:2px;margin-bottom:12px;">RESPOSTAS PARA OBJEÇÕES — NUTROW ENGORDA MAX</div>
+  <div class="obj-card">
+    <div class="obj-q">Já uso o núcleo da fábrica de ração</div>
+    <div class="obj-a">Entendo. Os núcleos são eficientes e práticos. O que precisamos ver é se o nível de Zinco, Vitamina E e Selênio do núcleo que o senhor usa está calibrado para a intensidade do seu confinamento. Muitos núcleos padrão têm concentrações de mineral para engorda extensiva — não para confinamento de alta performance. Posso ver a composição junto com o senhor?</div>
+  </div>
+  <div class="obj-card">
+    <div class="obj-q">Meu zootecnista já define a dieta</div>
+    <div class="obj-a">Perfeito — então o senhor tem o profissional certo. Posso deixar a ficha técnica do Engorda Max para o seu zootecnista avaliar. A conversa certa é com ele. Se ele aprovar a inclusão, a gente fecha o pedido. Se tiver dúvida técnica, posso marcar uma ligação com nosso RT.</div>
+  </div>
+</div>
+</div>
+
+<!-- RESUMO FINAL -->
+<div id="resumo" class="section section-carbon">
+  <div class="sec-num">— RESUMO</div>
+  <div class="sec-title sec-title-white">LINHA COMPLETA<br>NUTROW</div>
+
+  <div class="summary-grid">
+    <div class="sum-card">
+      <div class="sum-num">01</div>
+      <div class="sum-name">NUTROW PROTEÍN</div>
+      <div class="sum-desc">Sal proteinado 30%. Carro-chefe. Pico na seca. Lançar agora. Balde 5kg, saco 10/25/30kg.</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">02</div>
+      <div class="sum-name">NUTROW MINERAL</div>
+      <div class="sum-desc">Mineral completo. 365 dias. Alta rotatividade. Fidelização mensal. Saco 10/25/30kg.</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">03</div>
+      <div class="sum-name">NUTROW IMUNO</div>
+      <div class="sum-desc">Suporte imunológico. Linha premium carbono. Maior margem. Balde 5kg e saco 25kg.</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">04</div>
+      <div class="sum-name">NUTROW LEITE</div>
+      <div class="sum-desc">Vacas em lactação. Ca e P elevados. Niacina. Para produtores de leite. Saco 10/25/30kg.</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-num">05</div>
+      <div class="sum-name">NUTROW ENGORDA MAX</div>
+      <div class="sum-desc">Confinamento e semi-conf. Zinco e Vit. E altos. Cliente técnico. Saco 25/30kg carbono.</div>
+    </div>
+    <div class="sum-card" style="border-top-color:var(--carbon-mid);background:var(--carbon-mid);color:white;">
+      <div class="sum-num" style="color:var(--orange);">ROI</div>
+      <div class="sum-name" style="color:white;">ARGUMENTO UNIVERSAL</div>
+      <div class="sum-desc" style="color:rgba(255,255,255,0.6);">Nunca fale em preço do saco. Sempre: custo por animal por dia. Sempre: ROI calculado na hora.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;background:var(--carbon-mid);border-radius:12px;padding:32px;border-left:4px solid var(--orange);">
+    <div style="font-family:var(--font-display);font-size:28px;color:white;letter-spacing:2px;margin-bottom:20px;">ROTEIRO DE VISITA COMERCIAL</div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;">
+      <div style="padding:16px;border-right:1px solid rgba(255,255,255,0.1);">
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--orange);margin-bottom:6px;">1</div>
+        <div style="font-size:12px;font-weight:600;color:white;margin-bottom:6px;">DIAGNÓSTICO</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;">Quantas cabeças? Sistema? Raça? Maior problema hoje?</div>
+      </div>
+      <div style="padding:16px;border-right:1px solid rgba(255,255,255,0.1);">
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--orange);margin-bottom:6px;">2</div>
+        <div style="font-size:12px;font-weight:600;color:white;margin-bottom:6px;">PRODUTO CERTO</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;">Recomende o produto certo para o problema certo. Nunca empurre.</div>
+      </div>
+      <div style="padding:16px;border-right:1px solid rgba(255,255,255,0.1);">
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--orange);margin-bottom:6px;">3</div>
+        <div style="font-size:12px;font-weight:600;color:white;margin-bottom:6px;">CALCULE O ROI</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;">Mostre quanto ganha. R$ por animal. Não preço do saco.</div>
+      </div>
+      <div style="padding:16px;border-right:1px solid rgba(255,255,255,0.1);">
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--orange);margin-bottom:6px;">4</div>
+        <div style="font-size:12px;font-weight:600;color:white;margin-bottom:6px;">OFEREÇA TESTE</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;">Balde 5kg ou saco 10kg. Barreira baixa. 30 dias. Resultado comprova.</div>
+      </div>
+      <div style="padding:16px;">
+        <div style="font-family:var(--font-display);font-size:36px;color:var(--orange);margin-bottom:6px;">5</div>
+        <div style="font-size:12px;font-weight:600;color:white;margin-bottom:6px;">VOLTE EM 30 DIAS</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.5);line-height:1.6;">Avalie o resultado junto. Feche o pedido certo. Crie o ciclo de recompra.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div class="df-logo">NUTROW</div>
+  <div class="df-info">
+    Portfólio do Vendedor v1.0 · 2025<br>
+    <span>agronutrow.com.br</span> · @agronutrow<br>
+    Documento de uso interno — equipe comercial
+  </div>
+</div>
+
+<script>
+// Highlight active nav tab on scroll
+const sections = document.querySelectorAll('[id]');
+const tabs = document.querySelectorAll('.nav-tab');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 100;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  tabs.forEach(tab => {
+    tab.classList.remove('active');
+    if (tab.getAttribute('href') === '#' + current) tab.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
